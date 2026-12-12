@@ -10,7 +10,7 @@ const {items}=Astro.props;
       <div class="label">{item.industry} · {item.areas.length ? services[item.areas[0]].filter : 'Product engineering'}</div>
       <h3>{item.title}</h3>
       <p>{item.summary}</p>
-      <small>{item.attribution}</small>
+      {item.attribution && <small>{item.attribution}</small>}
       <span class="link">Read case study →</span>
     </a>
   </article>)}

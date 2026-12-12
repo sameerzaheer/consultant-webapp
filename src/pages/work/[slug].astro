@@ -23,7 +23,7 @@ const {Content}=await render(entry);
     <div class="intro split">
       <div>
         <a class="link" href="/work/">← All case studies</a>
-        <div class="label">{item.industry} · {item.attribution}</div>
+        <div class="label">{item.industry}{item.attribution && ` · ${item.attribution}`}</div>
         <h1>{item.title}</h1><p>{item.summary}</p>
       </div>
       <img width="640" height="360" src={'/art/'+item.art+'.svg'} alt=""/>
@@ -35,14 +35,20 @@ const {Content}=await render(entry);
         {item.customer ? <CompanyLogo company={item.customer} linkToWebsite /> :
           clientUrl ? <a class="link" href={clientUrl}>{client} ↗</a> : client}
         {business&&<p>{business}</p>}
-        {item.employer && (
+        {entry.data.category === 'foundry' ? (
+          <p>As Forward Deployed Engineer at another firm</p>
+        ) : (
           <>
-            <h2>Employer</h2>
-            <CompanyLogo company={item.employer} linkToWebsite />
+            {item.employer && (
+              <>
+                <h2>Employer</h2>
+                <CompanyLogo company={item.employer} linkToWebsite />
+              </>
+            )}
+            <h2>Role</h2>{role}
+            {platform&&<p>Built on {platform}</p>}
           </>
         )}
-        <h2>Role</h2>{role}
-        {platform&&<p>Built on {platform}</p>}
         <h2>Services</h2>
         {!item.areas.length && 'Product engineering'}
         {item.areas.map(k=><a class="link" href={'/services/'+k+'/'}>{services[k].name} →</a>)}

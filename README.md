@@ -10,7 +10,7 @@ Check the homepage, /work/, /team/, /blog/, service pages and project pages at 1
 
 ## Content
 
-- Edit `src/lib/catalog.ts` for services, company names, relationship labels, optional local marks, card copy, illustrations, categories and linked metrics. The catalog order determines display order. Set `home: true` for a featured project.
+- Edit `src/lib/catalog.ts` for services, company names, optional local marks, card copy, illustrations, categories and linked metrics. The catalog order determines display order. Set `home: true` for a featured project.
 - Add matching technical details to `src/content/caseStudies/<slug>.md`. The build checks the catalog against the collection. Keep existing slugs for inbound links. Set the category to consulting, foundry or founder according to the actual engagement.
 - Copy `src/content/blog/example-post.mdx` to a new filename and set draft to false to publish an Insight at /blog/<slug>/.
 - Project art in `public/art/` is illustrative. The Palantir mark comes from Simple Icons via react-icons. Other company names are typeset until approved artwork is available.
