@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { team } from '@/lib/team';
 import Layout from '@/layouts/Layout.astro';
 import Proof from '@/components/Proof.astro';
 import Projects from '@/components/Projects.astro';
@@ -37,11 +39,71 @@ const icons=[
     <Projects items={items.filter(i=>i.home)}/>
     <a class="secondary all" href="/work/">View all case studies →</a>
   </section>
-  <section class="founder wrap ruled" id="about">
-    <h2>Our team</h2>
-    <div>
-      <p>We bring together AI and machine learning engineering with expertise in government, logistics, trade and agriculture. That combination helps us build software that fits the way teams operate.</p>
-      <a class="link" href="/team/">Meet our team →</a>
-    </div>
+  <section class="wrap block ruled home-team" id="about" aria-labelledby="home-team-heading">
+    <h2 id="home-team-heading">Our team</h2>
+    <ul class="home-portraits" role="list">
+      {team.map(person => (
+        <li>
+          <a href={`/team/#${person.id}`} aria-label={`Meet ${person.name}`}>
+            <Image
+              src={person.portrait}
+              alt=""
+              width={560}
+              height={560}
+              widths={[240, 360, 560]}
+              sizes="(max-width: 600px) 43vw, (max-width: 1340px) 21vw, 280px"
+              loading="lazy"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="link home-team-link" href="/team/">Meet our team <span aria-hidden="true">→</span></a>
   </section>
 </Layout>
+
+<style>
+  .home-team-link {
+    display: inline-block;
+    margin-top: 24px;
+  }
+
+  .home-portraits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 2vw, 24px);
+    margin-top: 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-portraits a {
+    display: block;
+    border-radius: 12px;
+    background: var(--tint);
+  }
+
+  .home-portraits a:hover {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .home-portraits a:focus-visible {
+    outline: 3px solid #e1721c;
+    outline-offset: 4px;
+  }
+
+  .home-portraits img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: inherit;
+    object-fit: contain;
+    background: radial-gradient(ellipse at 50% 35%, #f9fcff, #e5effd);
+  }
+
+  @media (max-width: 600px) {
+    .home-portraits {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

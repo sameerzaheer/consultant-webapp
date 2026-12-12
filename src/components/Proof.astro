@@ -27,7 +27,6 @@ const results=Astro.props.items.flatMap(p=>p.metrics.map(([value,label])=>({valu
                rel={project ? undefined : "noopener noreferrer"}
                aria-label={project ? `${company.name} case study: ${project.title}` : `${company.name} website`}>
               <CompanyLogo company={company} />
-              {company.role && <small>{company.role}</small>}
             </a>
           </div>
         ))}

@@ -27,9 +27,14 @@ import {call,services,serviceKeys} from '@/lib/catalog';
     if(services.open){services.open=false;services.querySelector('summary')!.focus()}
     else if(menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}
   });
-  for(const event of ['click','focusin'])document.addEventListener(event,e=>{
-    if(!(e.target instanceof Element))return;
-    if(!e.target.closest('details')) services.open=false;
-    if(!e.target.closest('header')||e.target.closest('a'))close();
+  document.addEventListener('focusin', e => {
+    if (!(e.target instanceof Element)) return;
+    if (!services.contains(e.target)) services.open = false;
+    if (!e.target.closest('header')) close();
+  });
+  document.addEventListener('click', e => {
+    if (!(e.target instanceof Element)) return;
+    if (!services.contains(e.target)) services.open = false;
+    if (!e.target.closest('header') || e.target.closest('a')) close();
   });
 </script>

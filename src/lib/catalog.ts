@@ -4,14 +4,14 @@ export const call =
   "mailto:sameer@automatethis.ca?subject=20-minute%20project%20call";
 export const linkedin = "https://www.linkedin.com/in/sameerzaheer/";
 export const companies = [
-  { name: "Palantir", role: "Former employer", logo: "/art/palantir.svg", href: "https://www.palantir.com/", markOnly: true },
-  { name: "UHN", role: "Consulting client", logo: "/logos/uhn.svg", href: "https://www.uhn.ca/" },
+  { name: "Palantir", logo: "/art/palantir.svg", href: "https://www.palantir.com/", markOnly: true },
+  { name: "UHN", logo: "/logos/uhn.svg", href: "https://www.uhn.ca/" },
   { name: "EllisDon", logo: "/logos/ellisdon.svg", href: "https://www.ellisdon.com/" },
-  { name: "CPCG", role: "Consulting client", logo: "/logos/cpcg.webp", href: "https://www.cpcgr.com/" },
-  { name: "Actuality", role: "Co-founded", logo: "/logos/actuality.svg", href: "https://www.actuality.live/", markOnly: true },
+  { name: "CPCG", logo: "/logos/cpcg.webp", href: "https://www.cpcgr.com/" },
+  { name: "Actuality", logo: "/logos/actuality.svg", href: "https://www.actuality.live/", markOnly: true },
   { name: "Pembina", logo: "/logos/pembina.svg", href: "https://www.pembina.com/" },
-  { name: "SoundHound AI", role: "Former employer", logo: "/logos/soundhound.svg", href: "https://www.soundhound.com/" },
-  { name: "Nidral", role: "Consulting client", logo: "/logos/nidral.webp", href: "https://nidral.com/" },
+  { name: "SoundHound AI", logo: "/logos/soundhound.svg", href: "https://www.soundhound.com/" },
+  { name: "Nidral", logo: "/logos/nidral.webp", href: "https://nidral.com/" },
   { name: "4D Modern Construction", logo: "/logos/4d-modern.webp", href: "https://www.4dmodernconstruction.com/" },
 ];
 
@@ -19,34 +19,34 @@ export type Company = (typeof companies)[number];
 
 export const services = {
   "computer-vision": {
-    name: "Computer Vision & Inspection",
+    name: "Computer Vision",
     filter: "Computer Vision",
-    intro: "Automate visual inspection and analysis at scale.",
+    intro: "Use your images and videos to cut costs and increase revenue",
     examples: [
-      "Quality inspection",
-      "Engineering drawing analysis",
+      "Engineering blueprint and shop drawing analysis",
+      "Image anonymization",
+      "Video anonymization",
       "Inventory counting",
-      "Image and video analysis",
     ],
-    headline: "Catch defects before the next production step.",
+    headline: "Analyze drawings, anonymize footage, and count inventory with computer vision.",
     problem:
-      "A camera can capture every part on a line. An inspector may only have time to check a sample. We build software that flags visible defects, shows the evidence and directs uncertain cases to an inspector.",
+      "Searching drawing archives, redacting footage, and counting stock by hand all take time. We build software that extracts information from engineering drawings, obscures identifying details in images and video, and counts visible items from camera feeds.",
     builds: [
       [
-        "Inspect production runs",
-        "Compare each image with the expected part or assembly. Highlight missing components, surface defects and placement errors for quality control.",
+        "Engineering blueprint and shop drawing analysis",
+        "Extract dimensions and geometry from engineering blueprints and shop drawings so teams can search drawing archives and compare parts.",
       ],
       [
-        "Search drawing archives",
-        "Read dimensions, part identifiers and geometry from engineering drawings. Give purchasing teams a shortlist of possible substitutes for engineering review.",
+        "Anonymize images and video",
+        "Detect and obscure faces and other identifying details in batches of images and across video frames before sharing them.",
       ],
       [
-        "Count stock and review video",
-        "Reconcile camera counts with warehouse records, or obscure identifiable people in research footage before review.",
+        "Count inventory",
+        "Count visible items from camera feeds and flag discrepancies against warehouse records for review.",
       ],
     ],
     integration:
-      "We start with sample footage from your cameras or files from your drawing archive. We test against real lighting, angles and part variants, then send flagged images and item IDs to your quality system or ERP. Reviewers can trace a decision back to the source frame.",
+      "We test with samples from your drawing archive and camera feeds. Extracted drawing data can feed your engineering search tools, redacted files can go into your review workflow, and inventory counts can feed your warehouse system or ERP.",
   },
   optimization: {
     name: "Optimization & Predictive Analytics",
@@ -220,7 +220,7 @@ export const catalog: Metadata[] = [
     areas: ["ai-automation"],
     summary:
       "At SoundHound, Sameer built a training pipeline for in-car voice assistants used by clients including PSA, Mercedes-Benz, Hyundai and Kia.",
-    metrics: [["120+", "Wake-up phrase (WUP) ML models delivered"]],
+    metrics: [["120+", "ML models delivered"]],
   },
 ];
 export async function projects() {
@@ -232,7 +232,7 @@ export async function projects() {
     const entry = entries.find((e) => e.slug === item.slug);
     if (!entry) throw Error("Missing case study: " + item.slug);
     const attribution = {
-      foundry: "At Palantir",
+      foundry: null,
       consulting: "AutomateThis",
       founder: "Actuality co-founder",
       soundhound: "At SoundHound",
