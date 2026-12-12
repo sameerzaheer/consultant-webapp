@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '@/layouts/Layout.astro';
+import { linkedin } from '@/lib/catalog';
+import { patents } from '@/lib/patents';
+import sameerPortrait from '@/images/team/sameer.webp';
+import alexanderPortrait from '@/images/team/alexander.webp';
+import williamPortrait from '@/images/team/william.webp';
+import ahsanPortrait from '@/images/team/ahsan.webp';
+
+const team = [
+  {
+    name: 'Sameer Zaheer',
+    portrait: sameerPortrait,
+    expertise: 'AI & Machine Learning Engineering',
+    bio: 'Sameer builds AI and machine learning systems from prototype through production. At Palantir, he worked with operators on pipeline scheduling and with engineers on wind-energy site selection. At SoundHound, he built a pipeline that trained and deployed wake-up phrase models for in-car voice assistants. As co-founder and CTO of Actuality, he hired and led the engineering team that brought the product into production.',
+    linkedin,
+    patents,
+  },
+  {
+    name: 'Alexander Korostylov',
+    portrait: alexanderPortrait,
+    expertise: 'Machine Learning Research & Engineering',
+    bio: 'Alexander is an applied AI researcher who turns ideas into working prototypes and production systems. His work combines software engineering and applied mathematics across multimodal AI, signal processing, physics simulation and 3D systems. He has taken technologies from fundamental research through pilot deployments and is currently studying mathematical ways to describe meaning, context, perception and communication.',
+    linkedin: 'https://www.linkedin.com/in/alexander-korostylov-3858441a/',
+  },
+  {
+    name: 'William Hopkins',
+    portrait: williamPortrait,
+    expertise: 'Government Strategy & Innovation',
+    bio: 'William helps public-sector teams improve how they deliver services. As Director of Operations in a Toronto city councillor’s office, he introduced Salesforce and escalation workflows for constituent requests, trained and managed staff, and translated sensitive policy issues into clear public communications. His experience includes coordinating with city staff on transportation projects and resolving constituent service bottlenecks.',
+    linkedin: 'https://www.linkedin.com/in/william-hopkins-t/',
+  },
+  {
+    name: 'Ahsan Shahid',
+    portrait: ahsanPortrait,
+    expertise: 'Logistics, Trade & Agriculture',
+    bio: 'Ahsan leads supply chain and logistics at Sensei Ag, overseeing transportation, cold-chain operations and international trade. He has redesigned freight networks to reduce costs while maintaining two-day service and set up alternative grower supply to keep orders moving during disruptions. His experience also spans healthcare operations, and he holds an MBA from Queen’s University’s Smith School of Business.',
+    linkedin: 'https://www.linkedin.com/in/ahsanshershahid/',
+  },
+];
+---
+<Layout
+  title="Our Team | AutomateThis"
+  description="Meet the AutomateThis team across AI, machine learning, government strategy, logistics, trade and agriculture."
+>
+  <section class="wrap intro">
+    <h1>Our Team</h1>
+    <ul class="team-grid">
+      {team.map(person => (
+        <li>
+          <details class="team-card">
+            <summary>
+              <Image
+                class="portrait"
+                src={person.portrait}
+                alt=""
+                widths={[320, 480, 640, 800]}
+                sizes="(max-width: 480px) 90vw, (max-width: 950px) 44vw, 23vw"
+                loading="eager"
+              />
+              <span class="team-heading">
+                <span class="team-name">{person.name}</span>
+                <span class="team-expertise">{person.expertise}</span>
+                <span class="bio-toggle" aria-hidden="true">
+                  <span class="show-bio">Show bio +</span>
+                  <span class="hide-bio">Hide bio −</span>
+                </span>
+              </span>
+            </summary>
+            <div class="team-details">
+              <p class="team-bio">{person.bio}</p>
+              {person.patents && (
+                <p id="patents">Patents: {person.patents.map((patent, index) => (
+                  <><a class="link" href={patent.href} aria-label={patent.title}>[{index + 1}]</a>{index < person.patents.length - 1 && ', '}</>
+                ))}</p>
+              )}
+              <a class="link" href={person.linkedin} aria-label={`${person.name} on LinkedIn`}>
+                LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .team-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .team-card summary {
+    display: block;
+    list-style: none;
+  }
+
+  .team-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .portrait {
+    border-radius: 15px 15px 0 0;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: radial-gradient(ellipse at 50% 35%, #f9fcff, #e5effd);
+  }
+
+  .team-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 134px;
+    padding: 18px;
+  }
+
+  .team-name {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+  }
+
+  .team-expertise,
+  .team-details p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .bio-toggle {
+    margin-top: auto;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .hide-bio,
+  .team-card[open] .show-bio {
+    display: none;
+  }
+
+  .team-card[open] .hide-bio {
+    display: inline;
+  }
+
+  .team-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 950px) {
+    .team-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

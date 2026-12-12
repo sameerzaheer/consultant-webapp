@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://automatethis.ca',
+  redirects: { '/about/': { destination: '/team/', status: 301 } },
   integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

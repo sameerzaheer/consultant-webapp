@@ -1,12 +1,10 @@
 ---
 title: Physician Notes & Medical Forms Document Extraction
-client: CPCG — US pharmacy & clinic services provider
+client: CPCG
 clientUrl: https://www.cpcgr.com/
+business: US-based pharmacy & clinical services provider
 role: AI/ML Consultant — AutomateThis
 category: consulting
-order: 1
-featured: true
-heroMetric: "Replaced a department's manual workload"
 techStack:
   - OCR
   - Browser automation

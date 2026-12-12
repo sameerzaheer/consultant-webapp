@@ -2,10 +2,7 @@
 title: 0-to-1 Engineering Build
 client: Actuality
 role: Co-founder & CTO
-category: consulting
-order: 5
-featured: true
-heroMetric: "130+ users, 2 paying customers, 99%+ uptime"
+category: founder
 techStack:
   - Engineering Leadership
   - Team Building
@@ -24,7 +21,5 @@ approach: >-
   The team's traction was strong enough to be selected for the Google for
   Startups Accelerator.
 outcome: >-
-  Grew the product to 130+ users and 2 paying customers, with the platform
-  holding 99%+ uptime — and built the 5-person team and engineering
-  practices that got it there.
+  Actuality grew to 200+ users. The five-person engineering team took the product from prototype to production.
 ---

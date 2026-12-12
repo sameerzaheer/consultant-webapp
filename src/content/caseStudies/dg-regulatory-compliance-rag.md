@@ -1,12 +1,10 @@
 ---
 title: DG Compliance RAG & Verification
-client: Nidral — dangerous-goods regulatory compliance
+client: Nidral
 clientUrl: https://nidral.com
+business: Dangerous-goods regulatory compliance company
 role: AI/ML Consultant — AutomateThis
 category: consulting
-order: 3
-featured: true
-heroMetric: "Automated DG firm's customer response system"
 techStack:
   - RAG
   - LLM-as-judge

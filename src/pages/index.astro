@@ -1,18 +1,47 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { Hero } from '@/components/sections/Hero';
-import About from '@/components/sections/About.astro';
-import CaseStudies from '@/components/sections/CaseStudies.astro';
-import FoundryWork from '@/components/sections/FoundryWork.astro';
-import Patents from '@/components/sections/Patents.astro';
-import Contact from '@/components/sections/Contact.astro';
+import Proof from '@/components/Proof.astro';
+import Projects from '@/components/Projects.astro';
+import {projects,services,serviceKeys} from '@/lib/catalog';
+const items=await projects();
+const icons=[
+'M3 13V4h10m14 0h10v9M3 27v9h10m14 0h10v-9M7 20q13-20 26 0Q20 40 7 20Zm17 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+'M4 5v31h32M9 26l9-11 7 5L36 6m-9 0h9v9M13 32v-3m9 3v-7m9 7V21',
+'M3 4h13v11H3zM24 25h13v11H24zM16 9h14v10m-5-5 5 5 5-5M24 31H10V21m-5 5 5-5 5 5'
+];
 ---
-
 <Layout>
-  <Hero client:load />
-  <About />
-  <CaseStudies />
-  <FoundryWork />
-  <Patents />
-  <Contact />
+  <section id="hero" class="hero wrap">
+    <div>
+      <h1>We build software that makes your operations <em>more efficient.</em></h1>
+      <p>We automate manual processes, optimize complex operations and build AI systems that integrate with your existing technology.</p>
+      <div class="actions"><a href="#contact" class="button">Discuss your project <span>↗</span></a><a class="secondary" href="#case-studies">Explore our work <span>↓</span></a></div>
+    </div>
+    <img src="/art/assembly.svg" width="624" height="540" alt="" fetchpriority="high"/>
+  </section>
+  <Proof items={items}/>
+  <section class="wrap block" id="services">
+    <h2>What we do</h2>
+    <div class="grid3 offerings">
+      {serviceKeys.map((key,i)=><article>
+        <svg width="42" height="42" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]}/></svg>
+        <h3>{services[key].name}</h3><p>{services[key].intro}</p>
+        <ul>{services[key].examples.map(x=><li>{x}</li>)}</ul>
+        <a class="link" href={'/services/'+key+'/'} aria-label={'Explore service: '+services[key].name}>Explore service →</a>
+      </article>)}
+    </div>
+  </section>
+  <section class="wrap block ruled" id="case-studies">
+    <span id="foundry"></span>
+    <h2>Selected case studies</h2>
+    <Projects items={items.filter(i=>i.home)}/>
+    <a class="secondary all" href="/work/">View all case studies →</a>
+  </section>
+  <section class="founder wrap ruled" id="about">
+    <h2>Our team</h2>
+    <div>
+      <p>We bring together AI and machine learning engineering with expertise in government, logistics, trade and agriculture. That combination helps us build software that fits the way teams operate.</p>
+      <a class="link" href="/team/">Meet our team →</a>
+    </div>
+  </section>
 </Layout>

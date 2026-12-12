@@ -1,12 +1,10 @@
 ---
 title: Video Anonymizer for Hospital Research
-client: UHN — University Health Network, Toronto
+client: UHN
 clientUrl: https://www.uhn.ca
+business: University Health Network, Toronto
 role: AI/ML Consultant — AutomateThis
 category: consulting
-order: 2
-featured: true
-heroMetric: "Unblocked research stalled on ethics approval"
 techStack:
   - Generative Adversarial Networks
   - Computer Vision

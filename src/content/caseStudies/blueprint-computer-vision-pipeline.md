@@ -4,9 +4,6 @@ client: Automotive manufacturer
 role: Forward Deployed Engineer — Palantir
 category: foundry
 platform: Palantir Foundry
-order: 3
-featured: false
-heroMetric: "~20,000 blueprints processed for part interchangeability"
 techStack:
   - Computer Vision
   - OCR

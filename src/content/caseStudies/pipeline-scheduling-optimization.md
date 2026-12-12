@@ -1,12 +1,10 @@
 ---
 title: Pipeline-Scheduling Optimization
-client: Petroleum midstream provider
+client: Pembina
+business: Pembina Pipeline Corporation
 role: Forward Deployed Engineer — Palantir
 category: foundry
 platform: Palantir Foundry
-order: 2
-featured: true
-heroMetric: "~3x cut in human time, ~2x energy savings"
 techStack:
   - Digital Twin
   - Physics simulation
@@ -14,7 +12,7 @@ techStack:
   - OR-Tools
   - Optimization
 problem: >-
-  A petroleum midstream client needed to schedule pipeline operations
+  Pembina needed to schedule pipeline operations
   against real physical and commercial constraints — tank sizes,
   commodity value, power use — a combinatorial problem that was being
   worked through manually, consuming significant operator time and

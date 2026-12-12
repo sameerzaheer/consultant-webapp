@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#adc5ef" stroke-width=".8"/></pattern>
+    <linearGradient id="face" x2="1" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ccddff"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#e9f1ff"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <g stroke="#183362" stroke-width="2">
+    <rect x="57" y="79" width="526" height="216" rx="22" fill="#90b0e8"/>
+    <rect x="57" y="68" width="526" height="216" rx="22" fill="url(#face)"/>
+    <rect x="81" y="93" width="478" height="166" rx="12" fill="#fff"/>
+    <rect x="192" y="106" width="242" height="140" rx="7" fill="#e3edff" stroke="#1e53e5" stroke-dasharray="5 5"/>
+    <path stroke="#9cb9ea" d="M96 176H544"/>
+    <path stroke="#7999ce" stroke-width="5" d="M100 173v6m10-11v16m10-20v24m10-19v14m10-26v38m10-26v14m10-11v8m10-7v6m10-8v10M448 171v10m10-13v16m10-19v22m10-15v8m10-9v10m10-14v18m10-23v28m10-20v12m10-10v8m10-7v6"/>
+    <path stroke="#1e53e5" stroke-width="6" d="M204 169v14m10-27v40m10-56v72m10-83v94m10-69v44m10-35v26m10-43v60m10-82v104m10-95v86m10-66v46m10-31v16m10-13v10m10-18v26m10-45v64m10-77v90m10-99v108m10-94v80m10-61v42m10-30v18m10-31v44m10-51v58m10-46v34m10-23v12"/>
+    <circle cx="434" cy="106" r="23" stroke="#fff" stroke-width="4" fill="#1e53e5"/>
+    <path d="M424 106l7 7 13-15" stroke="white" stroke-width="4"/>
+  </g>
+</svg>

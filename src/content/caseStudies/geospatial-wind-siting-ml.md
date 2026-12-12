@@ -4,9 +4,6 @@ client: Power generator
 role: Forward Deployed Engineer — Palantir
 category: foundry
 platform: Palantir Foundry
-order: 1
-featured: true
-heroMetric: "Site screening cut from ~1 month to ~1 hour"
 techStack:
   - PySpark
   - Random Forest
@@ -29,10 +26,7 @@ approach: >-
   a number, and a Random Forest's feature importances support that in a
   way a black-box model doesn't. An LLM-generated rationale layer then
   turns the model's output into a readable explanation for each
-  recommendation. The approach is patented (US 20240394296).
+  recommendation. The work led to US patent 12,625,901 (published as US 20240394296).
 outcome: >-
-  Site screening dropped from roughly a month to about an hour, and the
-  system has been used across 5-10 site selections since — with an
-  interpretable model the client's engineers can actually question and
-  trust.
+  Site screening fell from roughly a month to about an hour. Engineers could see which factors drove each site’s ranking.
 ---

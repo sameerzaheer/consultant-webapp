@@ -1,0 +1,85 @@
+---
+import CompanyLogo from './CompanyLogo.astro';
+import {companies,type Project} from '@/lib/catalog';
+
+interface Props {items:Project[]}
+// Prefer a direct client match, then the first featured project at that employer.
+const links = companies.map(company => {
+  const project = Astro.props.items.find(p => p.customer === company)
+    ?? Astro.props.items.find(p => p.employer === company && p.home)
+    ?? Astro.props.items.find(p => p.employer === company);
+  return { company, project };
+});
+const results=Astro.props.items.flatMap(p=>p.metrics.map(([value,label])=>({value,label,href:p.href})));
+---
+<section class="proof" aria-labelledby="companies">
+  <div class="wrap proofhead">
+    <h2 id="companies">Companies impacted by our team's work</h2>
+    <button hidden aria-label="Pause scrolling" title="Pause scrolling">Ⅱ</button>
+  </div>
+  <div class="ribbon wrap">
+    <div class="track">
+      <div class="names">
+        {links.map(({company, project}) => (
+          <div>
+            <a href={project?.href ?? company.href}
+               target={project ? undefined : "_blank"}
+               rel={project ? undefined : "noopener noreferrer"}
+               aria-label={project ? `${company.name} case study: ${project.title}` : `${company.name} website`}>
+              <CompanyLogo company={company} />
+              {company.role && <small>{company.role}</small>}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="results">
+    <div class="ribbon wrap">
+      <div class="track">
+        <div class="numbers">
+          {results.map(m=><a href={m.href}><strong>{m.value}</strong><span>{m.label}</span></a>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const proof=document.querySelector<HTMLElement>('.proof')!;
+  const control=proof.querySelector('button')!;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  function pause(paused:boolean){
+    proof.classList.toggle('paused',paused);
+    if(!paused) proof.querySelectorAll('.ribbon').forEach(el=>el.scrollLeft=0);
+    control.textContent=paused?'▶':'Ⅱ';
+    control.title=paused?'Resume scrolling':'Pause scrolling';
+    control.setAttribute('aria-label',control.title);
+  }
+  proof.querySelectorAll<HTMLElement>('.track').forEach(track=>{
+    const copy=track.firstElementChild!.cloneNode(true) as HTMLElement;
+    copy.setAttribute('aria-hidden','true');
+    copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
+    track.appendChild(copy);
+    const viewport=track.parentElement!;
+    viewport.addEventListener('focusin',e=>{
+      if(e.target instanceof HTMLAnchorElement && e.target.matches(':focus-visible')){
+        viewport.classList.add('manual');
+        e.target.scrollIntoView({block:'nearest',inline:'center'});
+      }
+    });
+    viewport.addEventListener('focusout',e=>{
+      if(!viewport.contains(e.relatedTarget as Node)){
+        viewport.classList.remove('manual');
+        viewport.scrollLeft=0;
+      }
+    });
+    viewport.addEventListener('touchstart',()=>{if(!reduce.matches)pause(true)},{passive:true});
+  });
+  control.onclick=()=>pause(!proof.classList.contains('paused'));
+  function motion(){
+    proof.classList.toggle('moving',!reduce.matches);
+    control.hidden=reduce.matches;
+  }
+  motion();
+  reduce.addEventListener('change',motion);
+</script>
