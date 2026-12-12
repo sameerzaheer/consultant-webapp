@@ -12,7 +12,7 @@ export const team = [
     firstName: 'Sameer',
     portrait: sameerPortrait,
     expertise: 'AI & Machine Learning Engineering',
-    bio: 'Sameer builds AI and machine learning systems from prototype through production. At Palantir, he worked with operators on pipeline scheduling and with engineers on wind-energy site selection. At SoundHound, he built a pipeline that trained and deployed wake-up phrase models for in-car voice assistants. As co-founder and CTO of Actuality, he hired and led the engineering team that brought the product into production.',
+    bio: 'Sameer builds AI and machine learning systems from prototype through production. His experience includes work at Palantir and SoundHound, and co-founding Actuality, where he led the engineering team as CTO.',
     linkedin,
     patents,
   },
@@ -22,7 +22,7 @@ export const team = [
     firstName: 'Alexander',
     portrait: alexanderPortrait,
     expertise: 'Machine Learning Research & Engineering',
-    bio: 'Alexander is an applied AI researcher who turns ideas into working prototypes and production systems. His work combines software engineering and applied mathematics across multimodal AI, signal processing, physics simulation and 3D systems. He has taken technologies from fundamental research through pilot deployments and is currently studying mathematical ways to describe meaning, context, perception and communication.',
+    bio: 'Alexander is an applied AI researcher who turns ideas into working prototypes and production systems. His work combines software engineering and applied mathematics, taking technologies from research through to pilot deployments.',
     linkedin: 'https://www.linkedin.com/in/alexander-korostylov-3858441a/',
   },
   {
@@ -31,7 +31,7 @@ export const team = [
     firstName: 'William',
     portrait: williamPortrait,
     expertise: 'Government Strategy & Innovation',
-    bio: 'William helps public-sector teams improve how they deliver services. As Director of Operations in a Toronto city councillor’s office, he introduced Salesforce and escalation workflows for constituent requests, trained and managed staff, and translated sensitive policy issues into clear public communications. His experience includes coordinating with city staff on transportation projects and resolving constituent service bottlenecks.',
+    bio: 'William helps public-sector teams improve how they deliver services. His experience in municipal government spans operations, team leadership, policy and public communications.',
     linkedin: 'https://www.linkedin.com/in/william-hopkins-t/',
   },
   {
@@ -40,7 +40,7 @@ export const team = [
     firstName: 'Ahsan',
     portrait: ahsanPortrait,
     expertise: 'Logistics, Trade & Agriculture',
-    bio: 'Ahsan leads supply chain and logistics at Sensei Ag, overseeing transportation, cold-chain operations and international trade. He has redesigned freight networks to reduce costs while maintaining two-day service and set up alternative grower supply to keep orders moving during disruptions. His experience also spans healthcare operations, and he holds an MBA from Queen’s University’s Smith School of Business.',
+    bio: 'Ahsan holds an MBA from Queen’s University and has extensive experience in supply chain, logistics and agriculture. His background also includes healthcare and nursing operations.',
     linkedin: 'https://www.linkedin.com/in/ahsanshershahid/',
   },
 ];
