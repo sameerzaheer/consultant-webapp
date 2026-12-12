@@ -8,7 +8,7 @@ import { team } from '@/lib/team';
   description="Meet the AutomateThis team across AI, machine learning, government strategy, logistics, trade and agriculture."
 >
   <section class="wrap team-section" aria-labelledby="meet-team" data-team-section>
-    <h1 id="meet-team">Meet AutomateThis</h1>
+    <h1 id="meet-team">Our team</h1>
 
     <div class="team-directory">
       <ul class="team-selector" role="list" aria-label="Team profiles">
@@ -107,9 +107,7 @@ import { team } from '@/lib/team';
 <style>
   .team-section {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: start;
-    gap: clamp(24px, 4vw, 64px);
+    gap: clamp(24px, 3vw, 40px);
     padding-block: clamp(48px, 7vw, 96px);
   }
 
@@ -215,12 +213,6 @@ import { team } from '@/lib/team';
     border-color: var(--blue);
     background: var(--tint);
     color: var(--blue);
-  }
-
-  @media (max-width: 860px) {
-    .team-section {
-      grid-template-columns: 1fr;
-    }
   }
 
   @media (max-width: 520px) {

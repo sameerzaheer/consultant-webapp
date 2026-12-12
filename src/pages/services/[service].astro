@@ -12,7 +12,7 @@ const items=(await projects()).filter(p=>p.areas.includes(key));
 <Layout title={s.name+' | AutomateThis'} description={s.intro+' '+s.headline}>
   <section class="wrap intro split">
     <div><div class="label">{s.name}</div><h1>{s.headline}</h1>
-    <p>{s.problem}</p><a class="button" href={call}>Discuss your project ↗</a></div>
+    <p>{s.problem}</p><a class="button" href={call}>Book a call <span aria-hidden="true">↗</span></a></div>
     <img width="640" height="360" src={'/art/'+items[0].art+'.svg'} alt=""/>
   </section>
   <section class="wrap block ruled">
