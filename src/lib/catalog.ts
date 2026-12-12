@@ -1,7 +1,6 @@
 import { getCollection } from "astro:content";
 
-export const call =
-  "mailto:sameer@automatethis.ca?subject=20-minute%20project%20call";
+export const call = "https://cal.com/sameer-zaheer-pgd2wm/automatethis";
 export const linkedin = "https://www.linkedin.com/in/sameerzaheer/";
 export const companies = [
   { name: "Palantir", logo: "/art/palantir.svg", href: "https://www.palantir.com/", markOnly: true },

@@ -4,7 +4,7 @@ import { team } from '@/lib/team';
 import Layout from '@/layouts/Layout.astro';
 import Proof from '@/components/Proof.astro';
 import Projects from '@/components/Projects.astro';
-import {projects,services,serviceKeys} from '@/lib/catalog';
+import {call,projects,services,serviceKeys} from '@/lib/catalog';
 const items=await projects();
 const icons=[
 'M3 13V4h10m14 0h10v9M3 27v9h10m14 0h10v-9M7 20q13-20 26 0Q20 40 7 20Zm17 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
@@ -17,7 +17,7 @@ const icons=[
     <div>
       <h1>We build software that makes your operations <em>more efficient.</em></h1>
       <p>We automate manual processes, optimize complex operations and build AI systems that integrate with your existing technology.</p>
-      <div class="actions"><a href="#contact" class="button">Discuss your project <span>↗</span></a><a class="secondary" href="#case-studies">Explore our work <span>↓</span></a></div>
+      <div class="actions"><a href={call} class="button">Book a call <span aria-hidden="true">↗</span></a><a class="secondary" href="#case-studies">Explore our work <span>↓</span></a></div>
     </div>
     <img src="/art/assembly.svg" width="624" height="540" alt="" fetchpriority="high"/>
   </section>
