@@ -54,6 +54,7 @@ const icons=[
               sizes="(max-width: 600px) 43vw, (max-width: 1340px) 21vw, 280px"
               loading="lazy"
             />
+            <span class="home-portrait-name">{person.firstName}</span>
           </a>
         </li>
       ))}
@@ -80,7 +81,13 @@ const icons=[
   .home-portraits a {
     display: block;
     border-radius: 12px;
-    background: var(--tint);
+  }
+
+  .home-portrait-name {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: 550;
   }
 
   .home-portraits a:hover {
