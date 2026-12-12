@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 734 154">
+  <rect width="734" height="154" rx="20" fill="#6124b4"/>
+  <path d="M51 70V82M75 46V106M99 58V94M123 46V106" stroke="#d59af9" stroke-width="12" stroke-linecap="round"/>
+  <text x="144" y="105" font-family="Arial,Helvetica,sans-serif" font-size="80" font-weight="700" letter-spacing="-3" fill="white">SoundHound<tspan font-weight="400" letter-spacing="-1"> AI</tspan></text>
+</svg>

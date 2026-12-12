@@ -4,9 +4,6 @@ client: Large medical equipment provider
 role: Forward Deployed Engineer — Palantir
 category: foundry
 platform: Palantir Foundry
-order: 4
-featured: false
-heroMetric: "Flagged machines nearing failure before breakdown"
 techStack:
   - Deep Learning
   - Time-Series Modeling

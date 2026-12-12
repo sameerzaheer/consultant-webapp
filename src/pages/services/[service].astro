@@ -1,0 +1,24 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Projects from '@/components/Projects.astro';
+import {projects,serviceKeys,services,call} from '@/lib/catalog';
+export function getStaticPaths(){
+  return serviceKeys.map(key=>({params:{service:key},props:{key}}));
+}
+const {key}=Astro.props;
+const s=services[key];
+const items=(await projects()).filter(p=>p.areas.includes(key));
+---
+<Layout title={s.name+' | AutomateThis'} description={s.intro+' '+s.headline}>
+  <section class="wrap intro split">
+    <div><div class="label">{s.name}</div><h1>{s.headline}</h1>
+    <p>{s.problem}</p><a class="button" href={call}>Discuss your project ↗</a></div>
+    <img width="640" height="360" src={'/art/'+items[0].art+'.svg'} alt=""/>
+  </section>
+  <section class="wrap block ruled">
+    <h2>What we build</h2>
+    <div class="grid3">{s.builds.map(([title,body])=><div><h3>{title}</h3><p>{body}</p></div>)}</div>
+  </section>
+  <section class="wrap founder ruled"><h2>Connecting to your existing systems</h2><p>{s.integration}</p></section>
+  <section class="wrap block ruled"><h2>Related case studies</h2><Projects items={items}/></section>
+</Layout>
