@@ -120,6 +120,8 @@ type Metadata = {
   art: string;
   areas: Service[];
   additionalServices?: Service[];
+  alsoRelated?: string[];
+  confidential?: boolean;
   metrics: [string, string][];
   home?: boolean;
 };
@@ -130,6 +132,7 @@ export const catalog: Metadata[] = [
     industry: "Energy",
     art: "pipeline",
     areas: ["optimization"],
+    alsoRelated: ["freight-invoice-proforma-automation"],
     home: true,
     summary:
       "Operators could test schedules against tank capacity, power use and commodity value before committing to a plan.",
@@ -159,6 +162,18 @@ export const catalog: Metadata[] = [
     summary:
       "CPCG automated data entry from physician notes and intake forms. Staff now review only the fields the system flags.",
     metrics: [],
+  },
+  {
+    slug: "freight-invoice-proforma-automation",
+    title: "Automate US customs pro formas",
+    industry: "Logistics",
+    art: "freight-invoice",
+    areas: ["ai-automation"],
+    confidential: true,
+    home: true,
+    summary:
+      "An AI agent reads incoming invoices, fills a shipping portal and returns the pro forma, doing the work of three full-time staff.",
+    metrics: [["3", "full-time roles' worth of work, automated"]],
   },
   {
     slug: "geospatial-wind-siting-ml",

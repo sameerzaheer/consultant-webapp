@@ -7,14 +7,19 @@ import {projects,services} from '@/lib/catalog';
 export async function getStaticPaths(){
   const all=await projects();
   return all.map(item=>{
-    const related=all.filter(p=>p!==item && (item.areas.length
-      ? p.areas.some(k=>item.areas.includes(k))
-      : p.entry.data.category==='consulting')).slice(0,3);
+    const related=all.filter(p=>{
+      if(p===item) return false;
+      if(item.alsoRelated?.includes(p.slug)) return true;
+      return item.areas.length
+        ? p.areas.some(k=>item.areas.includes(k))
+        : p.entry.data.category==='consulting';
+    }).slice(0,3);
     return {params:{slug:item.slug},props:{item,related}};
   });
 }
 const {item,related}=Astro.props;
 const {entry}=item;
+const label=item.confidential ? services[item.areas[0]].name : item.attribution;
 const {client,clientUrl,business,problem,approach,outcome,closer,techStack,role,platform}=entry.data;
 const {Content}=await render(entry);
 ---
@@ -23,7 +28,7 @@ const {Content}=await render(entry);
     <div class="intro split">
       <div>
         <a class="link" href="/work/">← All case studies</a>
-        <div class="label">{item.industry}{item.attribution && ` · ${item.attribution}`}</div>
+        <div class="label">{item.industry}{label && ` · ${label}`}</div>
         <h1>{item.title}</h1><p>{item.summary}</p>
       </div>
       <img width="640" height="360" src={'/art/'+item.art+'.svg'} alt=""/>
@@ -31,8 +36,8 @@ const {Content}=await render(entry);
     {item.metrics.length>0&&<div class="stats">{item.metrics.map(([value,label])=><div><strong>{value}</strong>{label}</div>)}</div>}
     <div class="story ruled">
       <aside>
-        <h2>{entry.data.category==='founder'?'Company':entry.data.category==='soundhound'?'Clients':'Client'}</h2>
-        {item.customer ? <CompanyLogo company={item.customer} linkToWebsite /> :
+        <h2>{item.confidential || entry.data.category==='founder'?'Company':entry.data.category==='soundhound'?'Clients':'Client'}</h2>
+        {item.confidential ? client : item.customer ? <CompanyLogo company={item.customer} linkToWebsite /> :
           clientUrl ? <a class="link" href={clientUrl}>{client} ↗</a> : client}
         {business&&<p>{business}</p>}
         {entry.data.category === 'foundry' ? (
@@ -55,10 +60,10 @@ const {Content}=await render(entry);
         <h2>Technologies & methods</h2>{techStack.join(' · ')}
       </aside>
       <div class="prose">
-        <h2>The business problem</h2><p>{problem}</p>
-        <h2>Solution and implementation</h2><p>{approach}</p>
+        <h2 id="problem">The business problem</h2><p>{problem}</p>
+        <h2 id="solution">Solution and implementation</h2><p>{approach}</p>
         <Content/>
-        <h2>Results</h2><p>{outcome}</p>
+        <h2 id="results">Results</h2><p>{outcome}</p>
         {closer&&<p><strong>{closer}</strong></p>}
       </div>
     </div>
