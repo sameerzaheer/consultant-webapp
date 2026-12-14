@@ -11,6 +11,7 @@ const caseStudies = defineCollection({
     problem: z.string(),
     approach: z.string(),
     outcome: z.string(),
+    closer: z.string().optional(),
     techStack: z.array(z.string()),
     category: z.enum(['consulting', 'foundry', 'founder', 'soundhound']),
     platform: z.string().optional(),

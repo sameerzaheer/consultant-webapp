@@ -25,4 +25,7 @@ outcome: >-
   and generating audio cut development time by two months. Tuning the
   models reduced error rates by 30%, and the C++ improvements cut CPU
   and memory use by 40%.
+closer: >-
+  Ever said “Hey Mercedes” to your car? Sameer and Alexander built the
+  model that was listening.
 ---

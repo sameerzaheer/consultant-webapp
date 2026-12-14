@@ -15,7 +15,7 @@ export async function getStaticPaths(){
 }
 const {item,related}=Astro.props;
 const {entry}=item;
-const {client,clientUrl,business,problem,approach,outcome,techStack,role,platform}=entry.data;
+const {client,clientUrl,business,problem,approach,outcome,closer,techStack,role,platform}=entry.data;
 const {Content}=await render(entry);
 ---
 <Layout title={item.title+' | AutomateThis'} description={item.summary}>
@@ -59,6 +59,7 @@ const {Content}=await render(entry);
         <h2>Solution and implementation</h2><p>{approach}</p>
         <Content/>
         <h2>Results</h2><p>{outcome}</p>
+        {closer&&<p><strong>{closer}</strong></p>}
       </div>
     </div>
   </article>
