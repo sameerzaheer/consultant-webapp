@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="354" viewBox="0 0 550 354">
+  <title>Avoiding tank overflow</title>
+  <desc>
+    Illustrative example. A simulated 14:00 transfer would require 124% of tank capacity. Moving it to 10:00 reduces the peak to 92%.
+  </desc>
+  <rect width="550" height="354" fill="#f1f6ff" rx="7"/>
+  <text x="24" y="34" fill="#101d36" font-family="Arial, sans-serif" font-size="20" font-weight="600">Avoiding tank overflow</text>
+  <text x="526" y="33" fill="#475e7c" font-family="monospace" font-size="13" font-weight="500" text-anchor="end">ILLUSTRATIVE EXAMPLE</text>
+  <rect width="382" height="96" x="136" y="78" fill="#fff" rx="0"/>
+  <rect width="382" height="108" x="136" y="186" fill="#fff" rx="0"/>
+  <path stroke="#cfdef4" d="M136 77v217"/>
+  <text x="136" y="65" fill="#475e7c" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">00:00</text>
+  <path stroke="#cfdef4" d="M199.667 77v217"/>
+  <text x="199.667" y="65" fill="#475e7c" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">04:00</text>
+  <path stroke="#cfdef4" d="M263.333 77v217"/>
+  <text x="263.333" y="65" fill="#475e7c" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">08:00</text>
+  <path stroke="#cfdef4" d="M327 77v217"/>
+  <text x="327" y="65" fill="#475e7c" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">12:00</text>
+  <path stroke="#cfdef4" d="M390.667 77v217"/>
+  <text x="390.667" y="65" fill="#475e7c" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">16:00</text>
+  <path stroke="#cfdef4" d="M454.333 77v217"/>
+  <text x="454.333" y="65" fill="#475e7c" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">20:00</text>
+  <path stroke="#cfdef4" d="M518 77v217"/>
+  <text x="518" y="65" fill="#475e7c" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">24:00</text>
+  <text x="24" y="98" fill="#101d36" font-family="Arial, sans-serif" font-size="14" font-weight="500">Inflow</text>
+  <rect width="127.333" height="20" x="231.5" y="84" fill="#19396e" rx="3"/>
+  <text x="295.167" y="98" fill="#fff" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">06:00 – 14:00</text>
+  <text x="24" y="130" fill="#101d36" font-family="Arial, sans-serif" font-size="14" font-weight="500">Original outflow</text>
+  <rect width="127.333" height="20" x="358.833" y="116" fill="#f3d3b7" rx="3"/>
+  <text x="422.5" y="130" fill="#76380b" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">14:00 – 22:00</text>
+  <text x="24" y="162" fill="#101d36" font-family="Arial, sans-serif" font-size="14" font-weight="500">Revised outflow</text>
+  <rect width="127.333" height="20" x="295.167" y="148" fill="#1e53e5" rx="3"/>
+  <text x="358.833" y="162" fill="#fff" font-family="monospace" font-size="13" font-weight="500" text-anchor="middle">10:00 – 18:00</text>
+  <rect width="382" height="36" x="136" y="186" fill="#fff3e9" rx="0"/>
+  <path fill="#dce9ff" d="M136 250.8h95.5l63.667-23.04h63.666L422.5 250.8H518V294H136Z"/>
+  <path stroke="#a35116" stroke-dasharray="4 4" stroke-width="1.2" d="M136 222h382"/>
+  <text x="24" y="226" fill="#a35116" font-family="Arial, sans-serif" font-size="14" font-weight="600">100% capacity</text>
+  <text x="24" y="254.8" fill="#475e7c" font-family="Arial, sans-serif" font-size="14" font-weight="500">60%</text>
+  <text x="24" y="298" fill="#475e7c" font-family="Arial, sans-serif" font-size="14" font-weight="500">0%</text>
+  <path stroke="#cfdef4" d="M136 294h382"/>
+  <path fill="none" stroke="#a35116" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M136 250.8h95.5l63.667-23.04 63.666-23.04 63.667 23.04 63.667 23.04H518"/>
+  <path fill="none" stroke="#1e53e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M136 250.8h95.5l63.667-23.04h63.666L422.5 250.8H518"/>
+  <circle cx="358.833" cy="204.72" r="4.4" fill="#a35116" stroke="#fff" stroke-width="1.6"/>
+  <circle cx="295.167" cy="227.76" r="4.4" fill="#1e53e5" stroke="#fff" stroke-width="1.6"/>
+  <text x="366.833" y="206.72" fill="#a35116" font-family="Arial, sans-serif" font-size="14" font-weight="600">124%</text>
+  <text x="327" y="246.76" fill="#1e53e5" font-family="Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">92%</text>
+  <path stroke="#a35116" stroke-dasharray="5 4" stroke-width="2.6" d="M136 316h23"/>
+  <text x="166" y="320" fill="#101d36" font-family="Arial, sans-serif" font-size="14" font-weight="500">Original level</text>
+  <path stroke="#1e53e5" stroke-width="2.6" d="M302 316h23"/>
+  <text x="332" y="320" fill="#101d36" font-family="Arial, sans-serif" font-size="14" font-weight="500">Revised level</text>
+</svg>

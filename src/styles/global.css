@@ -747,6 +747,45 @@ time {
   width: 100%;
   margin-block: 16px;
 }
+.pipeline-capacity {
+  margin: 24px 0 0;
+}
+.pipeline-capacity img,
+.pipeline-capacity video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px 7px 0 0;
+}
+.schedule-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4% 0 1%;
+  background: #f1f6ff;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 7px 7px;
+  font: 500 13px var(--mono);
+}
+.schedule-controls button {
+  width: 44px;
+  height: 44px;
+  font: 700 16px/1 sans-serif;
+  color: var(--blue);
+}
+.schedule-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.pipeline-capacity figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
 .furniture-takeoff {
   display: grid;
   grid-template-columns: 300fr 48fr 446fr;

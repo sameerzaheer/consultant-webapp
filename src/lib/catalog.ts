@@ -149,7 +149,7 @@ export const catalog: Metadata[] = [
     alsoRelated: ["freight-invoice-proforma-automation"],
     home: true,
     summary:
-      "Operators could test schedules against tank capacity, power use and commodity value before committing to a plan.",
+      "Pembina used automated optimization to schedule transfers across 10+ pipelines and 100+ tanks.",
     metrics: [
       ["~67%", "Less pipeline scheduling labour"],
       ["~50%", "Less pipeline energy use"],

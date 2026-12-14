@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="340" viewBox="0 0 326 340">
+  <title>Avoiding tank overflow</title>
+  <desc>
+    Illustrative example. A simulated 14:00 transfer would require 124% of tank capacity. Moving it to 10:00 reduces the peak to 92%.
+  </desc>
+  <rect width="326" height="340" fill="#f1f6ff" rx="7"/>
+  <text x="12" y="26" fill="#101d36" font-family="Arial, sans-serif" font-size="17" font-weight="600">Avoiding tank overflow</text>
+  <text x="12" y="45" fill="#475e7c" font-family="monospace" font-size="12" font-weight="500">ILLUSTRATIVE EXAMPLE</text>
+  <rect width="231" height="87" x="75" y="84" fill="#fff" rx="0"/>
+  <rect width="231" height="108" x="75" y="183" fill="#fff" rx="0"/>
+  <path stroke="#cfdef4" d="M75 83v208"/>
+  <text x="75" y="71" fill="#475e7c" font-family="monospace" font-size="12" font-weight="500" text-anchor="middle">00:00</text>
+  <path stroke="#cfdef4" d="M132.75 83v208"/>
+  <text x="132.75" y="71" fill="#475e7c" font-family="monospace" font-size="12" font-weight="500" text-anchor="middle">06:00</text>
+  <path stroke="#cfdef4" d="M190.5 83v208"/>
+  <text x="190.5" y="71" fill="#475e7c" font-family="monospace" font-size="12" font-weight="500" text-anchor="middle">12:00</text>
+  <path stroke="#cfdef4" d="M248.25 83v208"/>
+  <text x="248.25" y="71" fill="#475e7c" font-family="monospace" font-size="12" font-weight="500" text-anchor="middle">18:00</text>
+  <path stroke="#cfdef4" d="M306 83v208"/>
+  <text x="306" y="71" fill="#475e7c" font-family="monospace" font-size="12" font-weight="500" text-anchor="middle">24:00</text>
+  <text x="12" y="102.5" fill="#101d36" font-family="Arial, sans-serif" font-size="12" font-weight="500">Inflow</text>
+  <rect width="77" height="20" x="132.75" y="88.5" fill="#19396e" rx="3"/>
+  <text x="171.25" y="102.5" fill="#fff" font-family="monospace" font-size="12" font-weight="500" text-anchor="middle">06–14</text>
+  <text x="12" y="126.5" fill="#101d36" font-family="Arial, sans-serif" font-size="12" font-weight="500">Original</text>
+  <text x="12" y="137.5" fill="#101d36" font-family="Arial, sans-serif" font-size="12" font-weight="500">outflow</text>
+  <rect width="77" height="20" x="209.75" y="117.5" fill="#f3d3b7" rx="3"/>
+  <text x="248.25" y="131.5" fill="#76380b" font-family="monospace" font-size="12" font-weight="500" text-anchor="middle">14–22</text>
+  <text x="12" y="155.5" fill="#101d36" font-family="Arial, sans-serif" font-size="12" font-weight="500">Revised</text>
+  <text x="12" y="166.5" fill="#101d36" font-family="Arial, sans-serif" font-size="12" font-weight="500">outflow</text>
+  <rect width="77" height="20" x="171.25" y="146.5" fill="#1e53e5" rx="3"/>
+  <text x="209.75" y="160.5" fill="#fff" font-family="monospace" font-size="12" font-weight="500" text-anchor="middle">10–18</text>
+  <rect width="231" height="36" x="75" y="183" fill="#fff3e9" rx="0"/>
+  <path fill="#dce9ff" d="M75 247.8h57.75l38.5-23.04h38.5l38.5 23.04H306V291H75Z"/>
+  <path stroke="#a35116" stroke-dasharray="4 4" stroke-width="1.2" d="M75 219h231"/>
+  <text x="12" y="223" fill="#a35116" font-family="Arial, sans-serif" font-size="12" font-weight="600">100%</text>
+  <text x="12" y="251.8" fill="#475e7c" font-family="Arial, sans-serif" font-size="12" font-weight="500">60%</text>
+  <text x="12" y="295" fill="#475e7c" font-family="Arial, sans-serif" font-size="12" font-weight="500">0%</text>
+  <path stroke="#cfdef4" d="M75 291h231"/>
+  <path fill="none" stroke="#a35116" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M75 247.8h57.75l38.5-23.04 38.5-23.04 38.5 23.04 38.5 23.04H306"/>
+  <path fill="none" stroke="#1e53e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M75 247.8h57.75l38.5-23.04h38.5l38.5 23.04H306"/>
+  <circle cx="209.75" cy="201.72" r="4.4" fill="#a35116" stroke="#fff" stroke-width="1.6"/>
+  <circle cx="171.25" cy="224.76" r="4.4" fill="#1e53e5" stroke="#fff" stroke-width="1.6"/>
+  <text x="217.75" y="203.72" fill="#a35116" font-family="Arial, sans-serif" font-size="12" font-weight="600">124%</text>
+  <text x="190.5" y="243.76" fill="#1e53e5" font-family="Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">92%</text>
+  <path stroke="#a35116" stroke-dasharray="5 4" stroke-width="2.6" d="M75 313h13"/>
+  <text x="93" y="317" fill="#101d36" font-family="Arial, sans-serif" font-size="12" font-weight="500">Original</text>
+  <path stroke="#1e53e5" stroke-width="2.6" d="M197.43 313h13"/>
+  <text x="215.43" y="317" fill="#101d36" font-family="Arial, sans-serif" font-size="12" font-weight="500">Revised</text>
+</svg>
