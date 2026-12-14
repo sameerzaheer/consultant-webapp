@@ -19,11 +19,7 @@ problem: >-
   because the science was hard, but because the privacy problem hadn't
   been solved.
 approach: >-
-  Built a video anonymization tool that detects and obscures identifying
-  features — faces and bodies — frame by frame, tuned to hold up under
-  ethics review rather than just "look blurred." The bar wasn't visual
-  anonymization for its own sake; it was producing footage a research
-  ethics board would actually sign off on.
+  Built a video anonymization tool that separates features of a face between identity features and movement features. The former are anonymized, but the latter are modeled with optical flow and splines and preserved in the anonymized videos so the videos still convey similar clinical information. Anonymization by burring or face swapping isn't difficult; the hard part was ensuring the anonymized videos showed the *exact same* movements (all the way down to facial twitches and blinks) while not conveying any Personally Indentifiable Information (PII).
 outcome: >-
   The anonymized footage cleared ethics review, unblocking research that
   had been stuck waiting on a privacy solution rather than on the
