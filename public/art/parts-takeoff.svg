@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 446 304" fill="none" stroke="#173668" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #173668; stroke: none; font-size: 18px; }
+    .label { font-size: 16px; font-weight: bold; fill: #344f80; }
+  </style>
+  <defs>
+    <g id="sofa">
+      <path d="M-30 4v10m83 27v10m36-26v10M1-4v9" stroke-width="4"/>
+      <path d="M-35-3 0-18l94 41-35 16-94-41v10l94 41 35-16V23" fill="#1038b5"/>
+      <path d="M-35-3 0-18l94 41-35 16Z" fill="#477fff"/>
+      <path d="M-6-17v-25q0-8 8-5l88 39q4 2 4 7v25L83 28Z" fill="url(#cloth)"/>
+      <path d="M-5-43 81-5q5 2 5 6v24M86-3l6-3M39-23V0"/>
+      <path d="M-31-13-7-23l87 38-24 11Z" fill="#76a4ff"/>
+      <path d="M-31-13v11l87 38V26Z" fill="#2459ef"/>
+      <path d="M13 18V7L37-4"/>
+      <path d="M-35 0v-24q0-3 4-5l22-10 9 4v20L-26-2v6Z" fill="#2459ef"/>
+      <path d="M-34-27l8 4 25-11-8-5Z" fill="#76a4ff"/>
+      <path d="M-26-23V4"/>
+      <path d="M49 37V13q0-4 4-6L78-4l10 4v26L59 42Z" fill="#2459ef"/>
+      <path d="M51 9l8 4L88 0 78-4Z" fill="#76a4ff"/>
+      <path d="M59 13v29l29-13V0Z" fill="#1038b5"/>
+      <path d="M0-29q1-4 4-2l11 6 4 15-16-7Z" fill="#e4efff"/>
+      <path d="M57-5q1-4 4-2l12 5-3 15-16-7Z" fill="#fff"/>
+    </g>
+    <g id="chair">
+      <path d="M-27 3v10M7 18v10M36 6v9" stroke-width="4"/>
+      <path d="M-31-3 2-17 42 1 10 15Z" fill="#87aeff"/>
+      <path d="M-31-3v11l41 18 32-14V1L10 15Z" fill="#c6dcff"/>
+      <path d="M-7-16v-26q0-8 8-5l36 16q5 2 5 7V4l-9 4Z" fill="#fff"/>
+      <path d="m-5-43 34 15q5 2 5 7V3M34-25l6-3"/>
+      <path d="M-28-13-5-23 33-6 9 4Z" fill="#6495ff"/>
+      <path d="M-28-13v10L9 14V4Z" fill="#2459ef"/>
+      <path d="M-31 0v-24l24-11 8 4v16L-23-4v8Z" fill="#fff"/>
+      <path d="M-31-24l8 4 24-11m-24 11V4"/>
+      <path d="M2 15v-25l30-13 9 4V7L11 20Z" fill="#fff"/>
+      <path d="M2-10l9 4L41-19M11-6v26"/>
+    </g>
+    <g id="table">
+      <ellipse cx="0" cy="-2" rx="17" ry="7" fill="#91b2ed"/>
+      <path d="M-6-25v21q6 4 12 0v-21Z" fill="#2459ef"/>
+      <path d="M-32-24v5a32 14 0 0 0 64 0v-5Z" fill="#adcaff"/>
+      <ellipse cy="-24" rx="32" ry="14" fill="white"/>
+    </g>
+    <g id="lamp">
+      <ellipse rx="13" ry="5" fill="#2459ef"/>
+      <path d="M0 0V-71" stroke-width="3"/>
+      <path d="M-19-60l6-22h26l6 22q-19 13-38 0Z" fill="white"/>
+      <ellipse cy="-82" rx="13" ry="5" fill="#e4efff"/>
+      <path d="M10-56v9"/>
+      <circle cx="10" cy="-46" r="2" fill="#2459ef"/>
+    </g>
+    <g id="price">
+      <path d="M-21 0l12-13h24q3 0 3 3v20q0 3-3 3H-9Z" fill="#2459ef"/>
+      <circle cx="-10" r="2.3" fill="white" stroke="none"/>
+      <text x="5" y="6" text-anchor="middle" style="fill:white;font-weight:bold">$</text>
+    </g>
+  </defs>
+  <rect width="442" height="300" rx="5" fill="white" stroke-width="2"/>
+  <path d="M0 45V5Q0 0 5 0H437Q442 0 442 5V45Z" fill="#2459ef"/>
+  <text x="17" y="30" style="font-size:22px;font-weight:bold;fill:white">Sample furniture takeoff</text>
+  <path d="M1 46H441V96H1Z" fill="#f1f6ff" stroke="none"/>
+  <g text-anchor="middle">
+    <text class="label" x="19" y="77" text-anchor="start">Item</text>
+    <text class="label" x="161" y="77">Qty</text>
+    <text class="label" x="223" y="77">OEM</text>
+    <text class="label" x="314" y="68">Time to<tspan x="314" dy="17">delivery</tspan></text>
+    <text class="label" x="401" y="77">Price</text>
+  </g>
+  <path d="M1 96H441M12 147H430M12 198H430M12 249H430" stroke="#cdddf6"/>
+  <g transform="translate(0 122)">
+    <use href="#sofa" transform="translate(24 0) scale(.4)"/>
+    <text x="71" y="6">Sofa</text>
+    <text text-anchor="middle" y="6"><tspan x="161">×1</tspan><tspan x="223">A</tspan><tspan x="314">Weeks</tspan></text>
+    <use href="#price" x="401"/>
+  </g>
+  <g transform="translate(0 173)">
+    <use href="#chair" transform="translate(37 5) scale(-.53 .53)"/>
+    <text x="71" y="6">Chair</text>
+    <text text-anchor="middle" y="6"><tspan x="161">×2</tspan><tspan x="223">A</tspan><tspan x="314">Days</tspan></text>
+    <use href="#price" x="401"/>
+  </g>
+  <g transform="translate(0 224)">
+    <use href="#table" transform="translate(35 11) scale(.69)"/>
+    <text x="71" y="6">Table</text>
+    <text text-anchor="middle" y="6"><tspan x="161">×1</tspan><tspan x="223">B</tspan><tspan x="314">Weeks</tspan></text>
+    <use href="#price" x="401"/>
+  </g>
+  <g transform="translate(0 275)">
+    <use href="#lamp" transform="translate(35 19) scale(.46)"/>
+    <text x="71" y="6">Lamp</text>
+    <text text-anchor="middle" y="6"><tspan x="161">×1</tspan><tspan x="223">C</tspan><tspan x="314">Days</tspan></text>
+    <use href="#price" x="401"/>
+  </g>
+
+</svg>

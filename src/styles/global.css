@@ -661,6 +661,9 @@ time {
 .post {
   max-width: 750px;
 }
+.story .prose {
+  container-type: inline-size;
+}
 .story h2,
 .post h2,
 .patent h2 {
@@ -683,6 +686,46 @@ time {
 .story .prose h3[id] {
   margin-top: 24px;
   scroll-margin-top: 96px;
+}
+.story .prose h3 + img {
+  width: 100%;
+  margin-block: 16px;
+}
+.furniture-takeoff {
+  display: grid;
+  grid-template-columns: 300fr 48fr 446fr;
+  gap: 1.5%;
+  align-items: center;
+  margin: 16px 0;
+  padding: 3%;
+  background-color: #ebf3ff;
+  background-image:
+    linear-gradient(#d8e7ff 1px, transparent 1px),
+    linear-gradient(90deg, #d8e7ff 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.furniture-takeoff img {
+  width: 100%;
+  border-radius: 4px;
+}
+.furniture-takeoff svg {
+  width: 100%;
+  color: var(--blue);
+}
+@container (max-width: 560px) {
+  .furniture-takeoff {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 6px;
+  }
+  .furniture-takeoff img:first-child {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .furniture-takeoff svg {
+    width: 32px;
+    transform: rotate(90deg);
+  }
 }
 .patent {
   padding-top: 24px;
