@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import Layout from '@/layouts/Layout.astro';
 import { team } from '@/lib/team';
+
+const places = { ca: 'Canada', us: 'the USA', ua: 'Ukraine' };
 ---
 <Layout
   title="Our Team | AutomateThis"
@@ -47,6 +49,18 @@ import { team } from '@/lib/team';
               <a class="profile-link" href={person.linkedin} aria-label={`${person.name} on LinkedIn`}>
                 LinkedIn <span aria-hidden="true">↗</span>
               </a>
+              <ul class="flags" role="list">
+                {person.flags.map(code => {
+                  const label = `Can travel anywhere to your site in ${places[code]}`;
+                  return (
+                    <li>
+                      <span class="flag" tabindex="0" role="img" aria-label={label} data-tip={label}>
+                        <img src={`/flags/${code}.svg`} alt="" width="24" height="16" />
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </article>
         ))}
@@ -178,6 +192,52 @@ import { team } from '@/lib/team';
   .team-profile div > .profile-link {
     display: inline-block;
     margin-top: 16px;
+  }
+
+  .flags {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flag {
+    display: block;
+    cursor: help;
+  }
+
+  .flag img {
+    display: block;
+    width: 24px;
+    height: 16px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  /* Positioned against .flags, not the single flag, so it never runs off a narrow screen. */
+  .flag::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    width: max-content;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.35;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .flag:hover::after,
+  .flag:focus::after {
+    visibility: visible;
   }
 
   .team-selector {
