@@ -184,13 +184,13 @@ export const catalog: Metadata[] = [
   },
   {
     slug: "dg-regulatory-compliance-rag",
-    title: "Checking dangerous goods answers against the regulations",
+    title: "Cutting a 30+ minute dangerous goods check to minutes",
     industry: "Logistics",
     art: "policy",
     areas: ["ai-automation"],
     summary:
-      "Nidral automated replies to compliance questions and added a source check before each answer reaches a customer.",
-    metrics: [],
+      "Nidral’s app, made by AutomateThis, checks a package and its documents against IATA’s Dangerous Goods Checklist and flags issues.",
+    metrics: [["30+ min → minutes", "Dangerous goods checklist"]],
   },
   {
     slug: "predictive-maintenance-autoclave",
