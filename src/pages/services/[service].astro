@@ -7,7 +7,12 @@ export function getStaticPaths(){
 }
 const {key}=Astro.props;
 const s=services[key];
-const items=(await projects()).filter(p=>p.areas.includes(key));
+const all=await projects();
+const items=all.filter(p=>p.areas.includes(key));
+if(key==='computer-vision'){
+  const actuality=all.find(p=>p.slug==='actuality-0-to-1-engineering-build')!;
+  items.push({...actuality,href:actuality.href+'#takeoff',art:'parts-takeoff',title:'Turning proposals into priced parts takeoffs',summary:'Actuality’s software identifies each subcomponent in a proposal using its measurements and an image search against a parts library.'});
+}
 ---
 <Layout title={s.name+' | AutomateThis'} description={s.intro+' '+s.headline}>
   <section class="wrap intro split">
