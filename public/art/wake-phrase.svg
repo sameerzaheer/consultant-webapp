@@ -1,19 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc" fill="none" stroke="#173668" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">In-car wake-up phrases</title>
+  <desc id="desc">Seen through a side window, a driver speaks four wake-up phrases. Hey Kia! Hey Mercedes! OK Peugeot! Hello Citroen!</desc>
   <defs>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#adc5ef" stroke-width=".8"/></pattern>
-    <linearGradient id="face" x2="1" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ccddff"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path stroke="#d0e1fa" stroke-width="1" d="M0 24V0h24"/>
+    </pattern>
+    <linearGradient id="paint" x2=".18" y2="1">
+      <stop stop-color="#477fff"/>
+      <stop offset="1" stop-color="#1648e8"/>
+    </linearGradient>
   </defs>
-  <rect width="640" height="360" fill="#e9f1ff"/>
-  <rect width="640" height="360" fill="url(#grid)"/>
-  <g stroke="#183362" stroke-width="2">
-    <rect x="57" y="79" width="526" height="216" rx="22" fill="#90b0e8"/>
-    <rect x="57" y="68" width="526" height="216" rx="22" fill="url(#face)"/>
-    <rect x="81" y="93" width="478" height="166" rx="12" fill="#fff"/>
-    <rect x="192" y="106" width="242" height="140" rx="7" fill="#e3edff" stroke="#1e53e5" stroke-dasharray="5 5"/>
-    <path stroke="#9cb9ea" d="M96 176H544"/>
-    <path stroke="#7999ce" stroke-width="5" d="M100 173v6m10-11v16m10-20v24m10-19v14m10-26v38m10-26v14m10-11v8m10-7v6m10-8v10M448 171v10m10-13v16m10-19v22m10-15v8m10-9v10m10-14v18m10-23v28m10-20v12m10-10v8m10-7v6"/>
-    <path stroke="#1e53e5" stroke-width="6" d="M204 169v14m10-27v40m10-56v72m10-83v94m10-69v44m10-35v26m10-43v60m10-82v104m10-95v86m10-66v46m10-31v16m10-13v10m10-18v26m10-45v64m10-77v90m10-99v108m10-94v80m10-61v42m10-30v18m10-31v44m10-51v58m10-46v34m10-23v12"/>
-    <circle cx="434" cy="106" r="23" stroke="#fff" stroke-width="4" fill="#1e53e5"/>
-    <path d="M424 106l7 7 13-15" stroke="white" stroke-width="4"/>
+  <rect width="640" height="360" fill="#ebf3ff" stroke="none"/>
+  <rect width="640" height="360" fill="url(#grid)" stroke="none"/>
+
+  <path fill="#c3d8f9" stroke="none" d="M0 56q115-12 182 0 48 7 76 38l148 169 136 26q36 6 36 58v13H0Z"/>
+  <path fill="url(#paint)" d="M-4 45q112-12 185 0 43 7 77 46l145 169 133 26q33 7 33 51v26H-4Z"/>
+  <path fill="#d8e7ff" d="M-5 62q117-11 181 0 43 7 69 39l128 152-378 2Z"/>
+
+  <path fill="#eff6ff" stroke="none" d="M20 61l40-2-60 78v-49zm57-2h12L0 176v-16zm102 6q36 6 62 34L127 252H41Zm70 44 12 14-96 129h-23Z"/>
+  <path d="M20 61l24 193H-4V61Z" fill="#315080"/>
+  <path d="M-3 212l34-8 18 49" fill="#91b2ed"/>
+  <!-- Seat and head restraint -->
+  <path d="M91 186v19m-15-19v19" stroke-width="6"/>
+  <path fill="#91b2ed" d="M39 132q-2-13 10-15l29-5q15-3 17 12l7 50q1 11-10 13l-34 5q-10 1-12-12Z"/>
+  <path d="M48 126l21-4q8-1 10 7l7 46" stroke="#d8e7ff" stroke-width="3"/>
+  <path fill="#91b2ed" d="M46 255l-5-42q-1-9 8-11l48-8q17-3 23 14l10 46Z"/>
+  <!-- Steering column -->
+  <path fill="#91b2ed" d="M286 225l46 18v18h-23l-29-22Z"/>
+  <ellipse cx="283" cy="226" rx="11" ry="45" transform="rotate(28 283 226)" stroke-width="7" />
+  <path d="M256 254Q259 232 297 191" stroke="#6689c4" stroke-width="3"/>
+  <!-- Driver -->
+  <path fill="#fff" d="M133 146l-6 34-9 8 45 24 14-20-11-11v-21Z"/>
+  <path fill="#abc7f6" stroke="none" d="M143 163l22 5v12l-23-9Z"/>
+  <path fill="#fff" d="M126 143l-2-29 35-24 39 17 1 17 10 15q1 4-8 4l-1 7-14 1q4 10 13 7l-1 6q-1 11-13 10l-22-3q-11-1-16-9"/>
+  <path d="M176 119q7-5 13-1" stroke-width="3"/>
+  <path d="M185 126v4" stroke-width="5"/>
+  <path fill="#173668" d="M130 161q-32-28-21-54 4-13 18-15 9-21 42-14 23 6 35-1 10 13 1 24-8 12-41 10l-5 22-8 1-7-8-9 8 6 16Z"/>
+  <path d="M132 101q9-11 30-9t29 0m-68 19q4-6 7-6" stroke="#648bd5" stroke-width="3"/>
+  <path fill="#fff" d="M152 134q-8-14-18-4t6 21q6 4 11-1"/>
+  <path d="M141 137q3-2 6 4" stroke-width="2.5"/>
+  <g transform="translate(221 150) scale(1.1)" stroke="#2459ef" stroke-width="3.7"><path d="M0-6q5 6 0 12m7-26q12 14 0 28m7-35q18 21 0 42"/></g>
+  <path fill="url(#paint)" d="M88 265l-1-31q0-38 36-53 16 11 43 11l9-5q28 16 30 67Z"/>
+  <path d="M119 184q17 17 54 15" stroke="#91b2ed" stroke-width="3"/>
+  <path fill="#fff" d="M93 197l10-9 80 75h-21Z"/>
+  <path fill="#fff" d="M189 253l68-39q5-14 18-17l13 1 6 4 5-2q7 2 4 8l-7 10q-3 4-11 4h-10l-41 34Z"/>
+  <path d="M278 211l5-9 7 1" stroke-width="3"/>
+  <path fill="#477fff" d="M161 235q-11-20 10-29 15-7 27 9l19 22 34-14 14 29-58 16-30-4Z"/>
+  <path d="M244 226l12 26" stroke="white" stroke-width="3"/>
+  <path fill="#254578" d="M317 255l17-18q6-6 14-5l12 1 18 20Z"/>
+  <!-- Door and mirror -->
+  <path fill="url(#paint)" d="M-6 252h382l27 8 133 26q33 7 33 51v26H-6Z"/>
+  <path d="M-5 265h380l28 8 147 30" stroke="#a3c4ff" stroke-width="3"/>
+  <path d="M-4 336h315l97-16" stroke="#1642bf" stroke-width="3"/>
+  <path d="M370 267q12 17 11 36l-3 60" stroke-width="2"/>
+  <g transform="translate(55 63) scale(.78)">
+  <path d="M327 259l18-14h25l-19 18h-24Z" fill="#173668"/>
+  <path fill="#fff" d="M324 246q-12-5-12-24 0-12 13-13l31-1q27 0 29 24 1 13-15 14Z"/>
+  <path fill="#91b2ed" d="M313 234h72q-1 12-15 12h-44q-9-1-13-12Z"/>
   </g>
+  <rect x="25" y="284" width="78" height="19" rx="9" fill="#123fbd"/>
+  <rect x="24" y="284" width="74" height="11" rx="5" fill="#d8e7ff"/>
+  <path fill="white" d="M504 313l57 6 3 22h-18q-12 0-20-7Z"/>
+  <g transform="translate(413 53) rotate(-3)">
+    <g transform="scale(1 1)">
+      <path fill="#bfd4fa" stroke="none" transform="translate(4 5)" d="M-74.5 -27H74.5q18 0 18 18V9q0 18 -18 18H-74.5q-18 0 -18 -18l-16 2 16-15V-9q0 -18 18 -18Z"/>
+      <path fill="#2459ef" d="M-74.5 -27H74.5q18 0 18 18V9q0 18 -18 18H-74.5q-18 0 -18 -18l-16 2 16-15V-9q0 -18 18 -18Z"/>
+    </g>
+    <path stroke="#fff" stroke-width="4" transform="translate(-59.5 0) scale(0.87)" d="M-14-3v6m7-11v16M0-14v28M7-9V9m7-13v8"/>
+    <text x="20" y="9.1" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" stroke="none" fill="#fff">Hey Kia!</text>
+  </g>
+  <g transform="translate(466 123) rotate(1)">
+    <g transform="scale(1 1)">
+      <path fill="#bfd4fa" stroke="none" transform="translate(4 5)" d="M-118 -27H118q18 0 18 18V9q0 18 -18 18H-118q-18 0 -18 -18l-16 2 16-15V-9q0 -18 18 -18Z"/>
+      <path fill="#fff" d="M-118 -27H118q18 0 18 18V9q0 18 -18 18H-118q-18 0 -18 -18l-16 2 16-15V-9q0 -18 18 -18Z"/>
+    </g>
+    <path stroke="#2459ef" stroke-width="4" transform="translate(-103 0) scale(0.87)" d="M-14-3v6m7-11v16M0-14v28M7-9V9m7-13v8"/>
+    <text x="20" y="9.1" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" stroke="none" fill="#173668">Hey Mercedes!</text>
+  </g>
+  <g transform="translate(486 194) rotate(-2)">
+    <g transform="scale(1 1)">
+      <path fill="#bfd4fa" stroke="none" transform="translate(4 5)" d="M-105.5 -27H105.5q18 0 18 18V9q0 18 -18 18H-105.5q-18 0 -18 -18l-16 2 16-15V-9q0 -18 18 -18Z"/>
+      <path fill="#2459ef" d="M-105.5 -27H105.5q18 0 18 18V9q0 18 -18 18H-105.5q-18 0 -18 -18l-16 2 16-15V-9q0 -18 18 -18Z"/>
+    </g>
+    <path stroke="#fff" stroke-width="4" transform="translate(-90.5 0) scale(0.87)" d="M-14-3v6m7-11v16M0-14v28M7-9V9m7-13v8"/>
+    <text x="20" y="9.1" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" stroke="none" fill="#fff">OK Peugeot!</text>
+  </g>
+  <g transform="translate(491 265) rotate(2)">
+    <g transform="scale(1 1)">
+      <path fill="#bfd4fa" stroke="none" transform="translate(4 5)" d="M-109.5 -27H109.5q18 0 18 18V9q0 18 -18 18H-109.5q-18 0 -18 -18l-16 2 16-15V-9q0 -18 18 -18Z"/>
+      <path fill="#fff" d="M-109.5 -27H109.5q18 0 18 18V9q0 18 -18 18H-109.5q-18 0 -18 -18l-16 2 16-15V-9q0 -18 18 -18Z"/>
+    </g>
+    <path stroke="#2459ef" stroke-width="4" transform="translate(-94.5 0) scale(0.87)" d="M-14-3v6m7-11v16M0-14v28M7-9V9m7-13v8"/>
+    <text x="20" y="9.1" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" stroke="none" fill="#173668">Hello Citroen!</text>
+  </g>
+
 </svg>
