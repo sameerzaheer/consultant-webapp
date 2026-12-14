@@ -27,7 +27,9 @@ approach: >-
   a number, and a Random Forest's feature importances support that in a
   way a black-box model doesn't. An LLM-generated rationale layer then
   turns the model's output into a readable explanation for each
-  recommendation. The work led to US patent 12,625,901 (published as US 20240394296).
+  recommendation.
 outcome: >-
   Site screening fell from roughly a month to about an hour. Engineers could see which factors drove each site’s ranking.
 ---
+
+The work led to [US patent 12,625,901](https://patents.google.com/patent/US12625901B2/en) (published as US 20240394296).
