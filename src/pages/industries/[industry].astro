@@ -1,0 +1,17 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Projects from '@/components/Projects.astro';
+import {industries,industryKeys,projects} from '@/lib/catalog';
+export function getStaticPaths(){
+  return industryKeys.map(key=>({params:{industry:key},props:{key}}));
+}
+const {key}=Astro.props;
+const title=industries[key]+' case studies';
+const items=(await projects()).filter(p=>p.industries.includes(key));
+---
+<Layout title={title+' | AutomateThis'} description={`${title}: software and AI projects by the AutomateThis team.`}>
+  <section class="wrap intro">
+    <h1>{title}</h1>
+    <Projects items={items}/>
+  </section>
+</Layout>

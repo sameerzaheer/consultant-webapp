@@ -1,6 +1,6 @@
 ---
 import Brand from '../Brand.astro';
-import {call,services,serviceKeys} from '@/lib/catalog';
+import {call,industries,industryKeys,services,serviceKeys} from '@/lib/catalog';
 ---
 <header>
   <div class="wrap bar">
@@ -11,6 +11,10 @@ import {call,services,serviceKeys} from '@/lib/catalog';
         <summary>Services</summary>
         <div class="dropdown">{serviceKeys.map(k=><a href={'/services/'+k+'/'}>{services[k].name}</a>)}</div>
       </details>
+      <details>
+        <summary>Industries</summary>
+        <div class="dropdown">{industryKeys.map(k=><a href={'/industries/'+k+'/'}>{industries[k]}</a>)}</div>
+      </details>
       <a href="/work/">Case Studies</a><a href="/team/">Our Team</a><a href="/blog/">Insights</a>
     </nav>
     <a class="button small" href={call}>Book a call <span aria-hidden="true">↗</span></a>
@@ -18,23 +22,27 @@ import {call,services,serviceKeys} from '@/lib/catalog';
 </header>
 <script>
   const menu=document.querySelector<HTMLButtonElement>('.menu')!;
-  const services=document.querySelector<HTMLDetailsElement>('header details')!;
+  const dropdowns=document.querySelectorAll<HTMLDetailsElement>('header details');
   menu.hidden=false;
-  function close(){menu.setAttribute('aria-expanded','false');services.open=false}
+  function closeDropdowns(except?:Element){
+    dropdowns.forEach(d=>{if(!except||!d.contains(except))d.open=false});
+  }
+  function close(){menu.setAttribute('aria-expanded','false');closeDropdowns()}
   menu.onclick=()=>menu.getAttribute('aria-expanded')==='true'?close():menu.setAttribute('aria-expanded','true');
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
-    if(services.open){services.open=false;services.querySelector('summary')!.focus()}
+    const open=[...dropdowns].find(d=>d.open);
+    if(open){open.open=false;open.querySelector('summary')!.focus()}
     else if(menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}
   });
   document.addEventListener('focusin', e => {
     if (!(e.target instanceof Element)) return;
-    if (!services.contains(e.target)) services.open = false;
+    closeDropdowns(e.target);
     if (!e.target.closest('header')) close();
   });
   document.addEventListener('click', e => {
     if (!(e.target instanceof Element)) return;
-    if (!services.contains(e.target)) services.open = false;
+    closeDropdowns(e.target);
     if (!e.target.closest('header') || e.target.closest('a')) close();
   });
 </script>

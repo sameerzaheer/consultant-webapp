@@ -113,11 +113,23 @@ export const services = {
 };
 export type Service = keyof typeof services;
 export const serviceKeys = Object.keys(services) as Service[];
+// Listed alphabetically: the menu and the filter use this order.
+export const industries = {
+  automotive: "Automotive",
+  construction: "Construction",
+  energy: "Energy",
+  healthcare: "Healthcare",
+  logistics: "Logistics",
+  manufacturing: "Manufacturing",
+};
+export type Industry = keyof typeof industries;
+export const industryKeys = Object.keys(industries) as Industry[];
 type Metadata = {
   slug: string;
   title: string;
   summary: string;
-  industry: string;
+  // Main industry first.
+  industries: Industry[];
   art: string;
   areas: Service[];
   additionalServices?: Service[];
@@ -131,7 +143,7 @@ export const catalog: Metadata[] = [
   {
     slug: "pipeline-scheduling-optimization",
     title: "Cutting pipeline scheduling labour by roughly 67%",
-    industry: "Energy",
+    industries: ["energy", "logistics"],
     art: "pipeline",
     areas: ["optimization"],
     alsoRelated: ["freight-invoice-proforma-automation"],
@@ -146,7 +158,7 @@ export const catalog: Metadata[] = [
   {
     slug: "blueprint-computer-vision-pipeline",
     title: "Finding interchangeable parts across roughly 20,000 drawings",
-    industry: "Automotive",
+    industries: ["automotive", "manufacturing"],
     art: "drawing",
     areas: ["computer-vision"],
     home: true,
@@ -157,7 +169,7 @@ export const catalog: Metadata[] = [
   {
     slug: "physician-notes-document-extraction",
     title: "Replacing manual transcription with targeted review",
-    industry: "Healthcare",
+    industries: ["healthcare"],
     art: "notes",
     areas: ["ai-automation", "computer-vision"],
     home: true,
@@ -168,7 +180,7 @@ export const catalog: Metadata[] = [
   {
     slug: "freight-invoice-proforma-automation",
     title: "Automate US customs pro formas",
-    industry: "Logistics",
+    industries: ["logistics"],
     art: "freight-invoice",
     areas: ["ai-automation"],
     showServiceLabel: true,
@@ -181,7 +193,7 @@ export const catalog: Metadata[] = [
   {
     slug: "geospatial-wind-siting-ml",
     title: "Screening wind farm sites in about an hour instead of a month",
-    industry: "Renewables",
+    industries: ["energy"],
     art: "wind",
     areas: ["optimization", "ai-automation"],
     summary:
@@ -193,7 +205,7 @@ export const catalog: Metadata[] = [
   {
     slug: "video-anonymizer-hospital-research",
     title: "Clearing a privacy hurdle for hospital research",
-    industry: "Healthcare",
+    industries: ["healthcare"],
     art: "video",
     areas: ["computer-vision"],
     summary:
@@ -203,7 +215,7 @@ export const catalog: Metadata[] = [
   {
     slug: "dg-regulatory-compliance-rag",
     title: "Cutting a 30+ minute dangerous goods check to minutes",
-    industry: "Logistics",
+    industries: ["logistics"],
     art: "policy",
     areas: ["ai-automation"],
     summary:
@@ -213,7 +225,7 @@ export const catalog: Metadata[] = [
   {
     slug: "predictive-maintenance-autoclave",
     title: "Spotting autoclaves at risk before they break down",
-    industry: "Medical equipment",
+    industries: ["healthcare", "manufacturing"],
     art: "signal",
     areas: ["optimization"],
     summary:
@@ -223,7 +235,7 @@ export const catalog: Metadata[] = [
   {
     slug: "actuality-0-to-1-engineering-build",
     title: "Growing Actuality from a prototype to 200+ users",
-    industry: "Software",
+    industries: ["construction"],
     art: "platform",
     areas: [],
     additionalServices: ["ai-automation", "computer-vision"],
@@ -234,7 +246,7 @@ export const catalog: Metadata[] = [
   {
     slug: "soundhound-wake-up-phrase",
     title: "Training voice assistants to recognise a wake-up phrase",
-    industry: "Automotive",
+    industries: ["automotive"],
     art: "wake-phrase",
     areas: ["ai-automation"],
     summary:

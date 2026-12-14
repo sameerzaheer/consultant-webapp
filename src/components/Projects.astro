@@ -1,13 +1,14 @@
 ---
-import {services,type Project} from '@/lib/catalog';
+import {industries,services,type Project} from '@/lib/catalog';
 interface Props {items:Project[]}
 const {items}=Astro.props;
 ---
 <div class="projects grid3">
-  {items.map(item=><article data-areas={item.areas.join(' ')}>
+  {items.map(item=><article data-areas={item.areas.join(' ')} data-industries={item.industries.join(' ')}>
     <a href={item.href}>
       <div class="picture"><img width="640" height="360" loading="lazy" src={'/art/'+item.art+'.svg'} alt="" /></div>
-      <div class="label">{item.industry} · {item.areas.length ? services[item.areas[0]].filter : 'Product engineering'}</div>
+      <div class="tags">{item.industries.map(k=><span class="tag">{industries[k]}</span>)}</div>
+      <div class="label">{item.areas.length ? services[item.areas[0]].filter : 'Product engineering'}</div>
       <h3>{item.title}</h3>
       <p>{item.summary}</p>
       {item.attribution && <small>{item.attribution}</small>}
