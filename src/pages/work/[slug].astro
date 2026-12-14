@@ -19,7 +19,8 @@ export async function getStaticPaths(){
 }
 const {item,related}=Astro.props;
 const {entry}=item;
-const label=item.confidential ? services[item.areas[0]].name : item.attribution;
+const label=item.showServiceLabel ? services[item.areas[0]].name : item.attribution;
+const companyLabel=item.companyLabel ?? (entry.data.category==='founder'?'Company':entry.data.category==='soundhound'?'Clients':'Client');
 const {client,clientUrl,business,problem,approach,outcome,closer,techStack,role,platform}=entry.data;
 const {Content}=await render(entry);
 ---
@@ -36,8 +37,8 @@ const {Content}=await render(entry);
     {item.metrics.length>0&&<div class="stats">{item.metrics.map(([value,label])=><div><strong>{value}</strong>{label}</div>)}</div>}
     <div class="story ruled">
       <aside>
-        <h2>{item.confidential || entry.data.category==='founder'?'Company':entry.data.category==='soundhound'?'Clients':'Client'}</h2>
-        {item.confidential ? client : item.customer ? <CompanyLogo company={item.customer} linkToWebsite /> :
+        <h2>{companyLabel}</h2>
+        {item.customer ? <CompanyLogo company={item.customer} linkToWebsite /> :
           clientUrl ? <a class="link" href={clientUrl}>{client} ↗</a> : client}
         {business&&<p>{business}</p>}
         {entry.data.category === 'foundry' ? (

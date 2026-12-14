@@ -1,6 +1,6 @@
 ---
 title: Automate US customs pro formas
-client: Transportation company (confidential)
+client: Fulger Transport
 role: AI/ML consultant
 category: consulting
 techStack:
@@ -10,8 +10,9 @@ techStack:
   - Form filling
   - PDF generation
 problem: >-
-  To prepare US customs pro formas, staff had to type the details of
-  every invoice they received by email into a third-party shipping portal.
+  To prepare US customs pro formas, Fulger Transport staff had to enter
+  the details of every invoice they received by email into a third-party
+  shipping portal.
   The portal generated a pro forma, which staff emailed back to the sender.
   The volume of invoices kept several people busy repeating the same steps.
 approach: >-

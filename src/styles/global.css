@@ -362,12 +362,14 @@ em {
 .company-logo[data-company="Actuality"] img { width: 32px; filter: brightness(0); }
 .company-logo[data-company="UHN"] img { width: 110px; }
 .company-logo[data-company="EllisDon"] img { width: 166px; }
-.company-logo[data-company="CPCG"] img {
+.company-logo[data-company="CPCG"] img,
+.company-logo[data-company="Fulger Transport"] img {
   width: 136px;
   padding: 6px 10px;
   background: #192941;
   border-radius: 6px;
 }
+.company-logo[data-company="Fulger Transport"] img { width: 176px; }
 .company-logo[data-company="SoundHound AI"] img { width: 194px; }
 .company-logo[data-company="Nidral"] img { width: 120px; }
 .company-logo[data-company="4D Modern Construction"] img {

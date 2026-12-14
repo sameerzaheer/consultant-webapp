@@ -11,6 +11,7 @@ export const companies = [
   { name: "Pembina", logo: "/logos/pembina.svg", href: "https://www.pembina.com/" },
   { name: "SoundHound AI", logo: "/logos/soundhound.svg", href: "https://www.soundhound.com/" },
   { name: "Nidral", logo: "/logos/nidral.webp", href: "https://nidral.com/" },
+  { name: "Fulger Transport", logo: "/logos/fulger-transport.png", href: "https://fulgertransport.com/" },
   { name: "4D Modern Construction", logo: "/logos/4d-modern.webp", href: "https://www.4dmodernconstruction.com/" },
 ];
 
@@ -121,7 +122,8 @@ type Metadata = {
   areas: Service[];
   additionalServices?: Service[];
   alsoRelated?: string[];
-  confidential?: boolean;
+  showServiceLabel?: boolean;
+  companyLabel?: string;
   metrics: [string, string][];
   home?: boolean;
 };
@@ -169,7 +171,8 @@ export const catalog: Metadata[] = [
     industry: "Logistics",
     art: "freight-invoice",
     areas: ["ai-automation"],
-    confidential: true,
+    showServiceLabel: true,
+    companyLabel: "Company",
     home: true,
     summary:
       "An AI agent reads incoming invoices, fills a shipping portal and returns the pro forma, doing the work of three full-time staff.",
