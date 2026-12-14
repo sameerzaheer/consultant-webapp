@@ -680,6 +680,10 @@ time {
 .prose ul {
   margin-block: 20px;
 }
+.story .prose h3[id] {
+  margin-top: 24px;
+  scroll-margin-top: 96px;
+}
 .patent {
   padding-top: 24px;
 }

@@ -51,14 +51,14 @@ const {Content}=await render(entry);
         )}
         <h2>Services</h2>
         {!item.areas.length && 'Product engineering'}
-        {item.areas.map(k=><a class="link" href={'/services/'+k+'/'}>{services[k].name} →</a>)}
+        {[...item.areas, ...item.additionalServices ?? []].map(k=><a class="link" href={'/services/'+k+'/'}>{services[k].name} →</a>)}
         <h2>Technologies & methods</h2>{techStack.join(' · ')}
       </aside>
       <div class="prose">
         <h2>The business problem</h2><p>{problem}</p>
         <h2>Solution and implementation</h2><p>{approach}</p>
-        <h2>Results</h2><p>{outcome}</p>
         <Content/>
+        <h2>Results</h2><p>{outcome}</p>
       </div>
     </div>
   </article>

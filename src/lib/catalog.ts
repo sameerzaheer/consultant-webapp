@@ -119,6 +119,7 @@ type Metadata = {
   industry: string;
   art: string;
   areas: Service[];
+  additionalServices?: Service[];
   metrics: [string, string][];
   home?: boolean;
 };
@@ -207,8 +208,9 @@ export const catalog: Metadata[] = [
     industry: "Software",
     art: "platform",
     areas: [],
+    additionalServices: ["ai-automation", "computer-vision"],
     summary:
-      "As co-founder and CTO, Sameer built a five-person engineering team and launched a production platform.",
+      "As co-founder and CTO, Sameer built a five-person engineering team and launched Actuality’s platform for proposal and RFQ automation.",
     metrics: [["200+", "Actuality users"]],
   },
   {
