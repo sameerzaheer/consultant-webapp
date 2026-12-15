@@ -1,101 +1,173 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#183362" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-  <title>Riverside Commons · Glazing on the south, east, north and west elevations</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" stroke="#202020" stroke-width="1">
+  <title>Riverside Commons — Exterior elevations, sheets A-201 to A-204</title>
+  <style>
+    text { stroke: none; fill: #161616; font-family: Arial, Helvetica, sans-serif; font-size: 8px }
+    .caption { font-size: 19px; font-weight: 600; letter-spacing: 1px }
+    .sheet { font-size: 13px; letter-spacing: 1px }
+    .dimension { stroke-width: .8; stroke: #555 }
+    .axis { stroke-dasharray: 10 3 2 3; stroke-width: .7 }
+    .wall { fill: url(#brick); stroke-width: 2 }
+    .grade { stroke-width: 2.6 }
+  </style>
   <defs>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M0 32V0H32" stroke="#adc5ef" stroke-width=".8"/>
+    <!-- Elevations use ten drawing units per metre. -->
+    <pattern id="brick" patternUnits="userSpaceOnUse" width="8" height="6">
+      <path d="M0 1.5h8M0 4.5h8M2 0v1.5m0 3v1.5m4-4.5v3" stroke="#888" stroke-width=".65"/>
     </pattern>
-    <linearGradient id="glass" x2=".8" y2=".65">
-      <stop stop-color="#679fff"/><stop offset="1" stop-color="#1648e8"/>
-    </linearGradient>
+    <pattern id="spandrel" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 4 4 0M0 0l4 4" stroke="#666" stroke-width=".75"/>
+    </pattern>
+    <pattern id="panel" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M1 0v3" stroke="#666" stroke-width=".85"/>
+    </pattern>
     <g id="window">
-      <path fill="url(#glass)" d="M0 0h10v9H0Z" stroke-width="1"/>
-      <path d="M4 1v7" stroke="white" stroke-width=".9"/>
+      <path d="M0 0h15v18H0Z" fill="white" stroke-width="1.6"/>
+      <path d="M1.3 1.3h12.4v15.4H1.3zM6.5 1.3v15.4" stroke-width=".8"/>
+      <path d="M6.5 1.3 13.7 9l-7.2 7.7" stroke-width=".7" stroke-dasharray="2 1"/>
+      <path d="M-1 19h17"/>
     </g>
     <g id="stack">
-      <use href="#window"/><use href="#window" y="16"/><use href="#window" y="32"/>
-      <use href="#window" y="48"/><use href="#window" y="64"/>
+      <use href="#window" y="28.5"/><use href="#window" y="64.5"/>
+      <use href="#window" y="100.5"/><use href="#window" y="136.5"/>
+      <use href="#window" y="172.5"/>
+    </g>
+    <g id="ground">
+      <path d="M0 214.5h15v21H0Z" fill="white" stroke-width="1.5"/>
+      <path d="M1.5 216h12v18h-12Z M7 216v18m1-18v18"/>
     </g>
     <g id="bay">
-      <path d="M0 0h10v103H0Z" fill="url(#glass)" stroke-width="1"/>
-      <path d="M0 17H10M0 33H10M0 49H10M0 65H10M0 81H10" stroke="#183b96" stroke-width="3.6"/>
-      <path d="M0 0v103M0 15h10M0 31h10M0 47h10M0 63h10M0 79h10" stroke="#deecff" stroke-width="1"/>
+      <path fill="white" d="M0 0h15v244.5H0Z"/>
+      <path fill="url(#panel)" d="M0 0h15v13.5H0Z"/>
+      <path fill="url(#spandrel)" d="M0 13.5h15v6H0ZM0 46.5h15v15H0ZM0 82.5h15v15H0ZM0 118.5h15v15H0ZM0 154.5h15v15H0ZM0 190.5h15v9H0Z"/>
+      <path d="M0 13.5v231M0 199.5h15M0 211h15" stroke-width="1.6"/>
+      <path d="M4 38l3-7m0 7 3-7M4 78l3-7m0 7 3-7M4 114l3-7m0 7 3-7M4 150l3-7m0 7 3-7M4 186l3-7m0 7 3-7M4 232l3-7m0 7 3-7" stroke-width=".65"/>
     </g>
-    <g id="pair">
-      <use href="#bay"/><use href="#bay" x="10"/>
+    <g id="pair"><use href="#bay"/><use href="#bay" x="15"/></g>
+    <g id="four"><use href="#pair"/><use href="#pair" x="30"/></g>
+    <g id="vent">
+      <path d="M0 0h15v12H0Z"/>
+      <path d="M0 0l7.5 12L15 0" stroke-dasharray="2 1" stroke-width=".8"/>
+    </g>
+    <g id="vents">
+      <use href="#vent" y="70.5"/><use href="#vent" y="106.5"/>
+      <use href="#vent" y="142.5"/><use href="#vent" y="178.5"/>
     </g>
     <g id="store">
-      <path fill="#679fff" d="M0 0h53v18H0Z"/>
-      <path d="M13 0v18M26 0v18M39 0v18M0 5h53" stroke-width="1"/>
+      <path d="M5 204.5h80v40H5Z" fill="white" stroke-width="1.8"/>
+      <path d="M25 204.5v40m20-40v40m20-40v40M5 215h80" stroke-width="1.3"/>
+      <path d="M11 234l4-8m-1 8 4-8m13 8 4-8m-1 8 4-8m13 8 4-8m-1 8 4-8m13 8 4-8m-1 8 4-8" stroke-width=".75"/>
     </g>
-    <g id="height" stroke="#5373a5" stroke-width="1">
-      <path d="M-17-6v115M-25 0H0M-21 19H0M-21 35H0M-21 51H0M-21 67H0M-21 83H0M-25 103H0"/>
-      <path d="M-21 4l8-8m-8 111 8-8" stroke-width="1.6"/>
-      <path d="M-28 47v9" stroke-width="2.5"/>
+    <g id="screen">
+      <path d="M0 0v-22h90V0" stroke-width="1.6"/>
+      <path d="M0-19h90M0-16h90M0-13h90M0-10h90M0-7h90M0-4h90"/>
     </g>
-    <g id="levels" stroke="#5373a5" stroke-width="1">
-      <path d="M0 0h33M0 19h22M0 35h22M0 51h22M0 67h22M0 83h22M0 103h33" stroke-dasharray="3 3"/>
-      <path d="M18-4h8l-4 4Zm0 19h8l-4 4Zm0 16h8l-4 4Zm0 16h8l-4 4Zm0 16h8l-4 4Zm0 16h8l-4 4Zm0 20h8l-4 4Z" fill="#5373a5"/>
+    <g id="height" class="dimension">
+      <path d="M-26 7v244M-34 13.5H0M-31 55.5H0M-31 91.5H0M-31 127.5H0M-31 163.5H0M-31 199.5H0M-34 244.5H0"/>
+      <path d="M-30 17.5l8-8m-8 50 8-8m-8 44 8-8m-8 44 8-8m-8 44 8-8m-8 44 8-8m-8 53 8-8" stroke-width="1.6"/>
+      <text transform="translate(-31 0) rotate(-90)" text-anchor="middle">
+        <tspan x="-35">4200</tspan><tspan x="-73">3600</tspan><tspan x="-109">3600</tspan>
+        <tspan x="-145">3600</tspan><tspan x="-181">3600</tspan><tspan x="-222">4500</tspan>
+      </text>
     </g>
-    <g id="axis" stroke="#5373a5" stroke-width="1">
-      <path d="M0-20v14" stroke-dasharray="3 3"/>
-      <circle cy="-24" r="3.5" fill="white"/>
+    <g id="level">
+      <path d="M0 0h57" stroke-dasharray="6 3" stroke-width=".8"/>
+      <circle cx="46" r="4" fill="white"/>
+      <path d="M42 0a4 4 0 0 1 8 0Z" fill="#222"/>
+    </g>
+    <g id="levels">
+      <use href="#level" y="13.5"/><use href="#level" y="55.5"/><use href="#level" y="91.5"/>
+      <use href="#level" y="127.5"/><use href="#level" y="163.5"/><use href="#level" y="199.5"/><use href="#level" y="244.5"/>
+      <text x="60" y="16">ROOF</text><text x="60" y="58">LEVEL 6</text>
+      <text x="60" y="94">LEVEL 5</text><text x="60" y="130">LEVEL 4</text>
+      <text x="60" y="166">LEVEL 3</text><text x="60" y="202">LEVEL 2</text>
+      <text x="60" y="247">LEVEL 1</text>
+    </g>
+    <g id="axis">
+      <circle cy="-36" r="7.5" fill="white"/>
+      <path class="axis" d="M0-28V0"/>
     </g>
     <g id="wide">
-      <use href="#height"/><use href="#levels" x="244"/>
-      <use href="#axis"/><use href="#axis" x="244"/>
-      <path d="M80-7v-12h60v12" fill="white"/>
-      <path d="M80-15h60m-60 4h60" stroke-width=".9"/>
-      <path d="M0-6h244v109H0Z" fill="white"/>
-      <path d="M-1-7h246v3H-1Z" fill="#abc9ff"/>
-      <path d="M-8 103h260" stroke-width="2.1"/>
+      <use href="#height"/><use href="#levels" x="366"/>
+      <use href="#axis"/><use href="#axis" x="366"/>
+      <path class="wall" d="M0 0h366v244.5H0Z"/>
+      <path d="M-1-2h368v3H-1Z" fill="white" stroke-width="1.5"/>
+      <path class="dimension" d="M0 245v23m366-23v23M-6 262h378M-4 266l8-8m358 8 8-8"/>
+      <text x="183" y="259" text-anchor="middle">36600</text>
     </g>
     <g id="narrow">
-      <use href="#height"/><use href="#levels" x="120"/>
-      <use href="#axis"/><use href="#axis" x="120"/>
-      <path d="M0-6h120v109H0Z" fill="white"/>
-      <path d="M-1-7h122v3H-1Z" fill="#abc9ff"/>
-      <path d="M-8 103h136" stroke-width="2.1"/>
-      <use href="#stack" x="10" y="6"/><use href="#stack" x="40" y="6"/><use href="#stack" x="70" y="6"/>
+      <use href="#height"/><use href="#levels" x="180"/>
+      <use href="#axis"/><use href="#axis" x="180"/>
+      <path class="wall" d="M0 0h180v244.5H0Z"/>
+      <path d="M-1-2h182v3H-1Z" fill="white" stroke-width="1.5"/>
+      <use href="#stack" x="15"/><use href="#stack" x="60"/><use href="#stack" x="105"/>
+      <use href="#ground" x="105"/>
+      <path class="dimension" d="M0 245v23m180-23v23M-6 262h192M-4 266l8-8m172 8 8-8"/>
+      <text x="90" y="259" text-anchor="middle">18000</text>
+    </g>
+    <g id="longNotes" class="dimension">
+      <path d="M326-1H508M311 112H508M337 192H508"/>
+      <text x="512" y="1">METAL PANEL PARAPET</text>
+      <text x="512" y="114">BRICK VENEER BV-1</text>
+      <text x="512" y="194">PRECAST SILL</text>
+    </g>
+    <g id="shortNotes" class="dimension">
+      <path d="M134-1H318M129 112H318M120 192H318"/>
+      <text x="322" y="1">METAL PANEL PARAPET</text>
+      <text x="322" y="114">BRICK VENEER BV-1</text>
+      <text x="322" y="194">PRECAST SILL</text>
     </g>
   </defs>
-  <path stroke="none" fill="#eff4ff" d="M0 0H640V360H0Z"/>
-  <path stroke="none" fill="url(#grid)" opacity=".58" d="M0 0H640V360H0Z"/>
-  <g transform="translate(83 42)">
-    <use href="#wide"/><use href="#axis" x="62"/><use href="#axis" x="182"/>
-    <use href="#stack" x="8" y="6"/><use href="#stack" x="25" y="6"/><use href="#stack" x="43" y="6"/>
-    <use href="#stack" x="192" y="6"/><use href="#stack" x="209" y="6"/><use href="#stack" x="227" y="6"/>
-    <use href="#store" x="4" y="85"/>
-    <use href="#window" x="192" y="89"/><use href="#window" x="227" y="89"/>
-    <use href="#pair" x="62"/><use href="#pair" x="82"/><use href="#pair" x="102"/>
-    <use href="#pair" x="122"/><use href="#pair" x="142"/><use href="#pair" x="162"/>
-    <path d="M62 0h120v103H62Z"/>
-    <path d="M75 79 125 0h12L87 79Zm19 0 50-79h5L99 79Z" fill="white" opacity=".24" stroke="none"/>
-    <path d="M112 83h20v20h-20Z" fill="#a3ceff"/>
-    <path d="M112 89h20m-10 0v14"/>
-    <path d="M106 81h32v3h-32Z" fill="white"/>
+  <path fill="#f9f9f7" stroke="none" d="M0 0h1280v720H0Z"/>
+  <g transform="translate(87 60)">
+    <use href="#wide"/><use href="#screen" x="120"/>
+    <use href="#axis" x="90"/><use href="#axis" x="273"/>
+    <text text-anchor="middle" y="-33"><tspan x="0">1</tspan><tspan x="90">2</tspan><tspan x="273">3</tspan><tspan x="366">4</tspan></text>
+    <use href="#stack" x="12"/><use href="#stack" x="38"/><use href="#stack" x="64"/>
+    <use href="#stack" x="288"/><use href="#stack" x="314"/><use href="#stack" x="340"/>
+    <use href="#four" x="93"/><use href="#four" x="153"/><use href="#four" x="213"/>
+    <use href="#vents" x="108"/><use href="#vents" x="153"/><use href="#vents" x="198"/><use href="#vents" x="243"/>
+    <use href="#store"/><use href="#ground" x="288"/><use href="#ground" x="340"/>
+    <path d="M168 199.5h30v45h-30Z" fill="white" stroke-width="1.6"/>
+    <path d="M168 219h30m-15 0v26M162 197h42v3h-42Z" fill="white"/>
+    <path d="M168 244.5l7.5-25.5 7.5 25.5 7.5-25.5 7.5 25.5" stroke-dasharray="2 1"/>
+    <path class="grade" d="M-8 244.5h382"/>
+    <use href="#longNotes"/>
+    <path class="dimension" d="M204-14H508M241 77H508M231 153H508M204 198l11 21h293"/>
+    <text x="512" y="-12">MECHANICAL SCREEN</text><text x="512" y="79">VISION GLASS GL-1</text>
+    <text x="512" y="155">SPANDREL GLASS SP-1</text><text x="512" y="221">ENTRANCE CANOPY</text>
+    <text class="caption" y="287">SOUTH ELEVATION</text><text class="sheet" x="366" y="287" text-anchor="end">A-201</text>
   </g>
-  <g transform="translate(437 42)">
-    <use href="#narrow"/><use href="#axis" x="100"/>
-    <use href="#window" x="10" y="89"/><use href="#window" x="70" y="89"/>
-    <use href="#pair" x="100"/><path d="M100 0h20v103h-20Z"/>
+  <g transform="translate(797 60)">
+    <use href="#narrow"/><use href="#axis" x="150"/>
+    <text text-anchor="middle" y="-33"><tspan x="0">A</tspan><tspan x="150">B</tspan><tspan x="180">C</tspan></text>
+    <use href="#pair" x="150"/><use href="#vents" x="165"/>
+    <use href="#ground" x="15"/><path class="grade" d="M-8 244.5h196"/>
+    <use href="#shortNotes"/>
+    <path class="dimension" d="M158 77H318M174 153H318"/>
+    <text x="322" y="79">VISION GLASS GL-1</text><text x="322" y="155">SPANDREL GLASS SP-1</text>
+    <text class="caption" y="287">EAST ELEVATION</text><text class="sheet" x="292" y="287" text-anchor="end">A-203</text>
   </g>
-  <g transform="translate(83 212)">
-    <use href="#wide"/><use href="#axis" x="94"/><use href="#axis" x="134"/>
-    <use href="#stack" x="8" y="6"/><use href="#stack" x="26" y="6"/><use href="#stack" x="44" y="6"/>
-    <use href="#stack" x="62" y="6"/><use href="#stack" x="80" y="6"/>
-    <use href="#pair" x="94"/><use href="#pair" x="114"/><path d="M94 0h40v103H94Z"/>
-    <use href="#stack" x="144" y="6"/><use href="#stack" x="164" y="6"/><use href="#stack" x="184" y="6"/>
-    <use href="#stack" x="204" y="6"/><use href="#stack" x="224" y="6"/>
-    <use href="#window" x="8" y="89"/><use href="#window" x="44" y="89"/>
-    <path d="M78 103V87h11v16M78 103l11-16" stroke-width="1"/>
-    <use href="#window" x="144" y="89"/><use href="#window" x="184" y="89"/><use href="#window" x="224" y="89"/>
+  <g transform="translate(87 412)">
+    <use href="#wide"/><use href="#screen" x="156"/>
+    <use href="#axis" x="138"/><use href="#axis" x="201"/>
+    <text text-anchor="middle" y="-33"><tspan x="0">7</tspan><tspan x="138">6</tspan><tspan x="201">5</tspan><tspan x="366">4</tspan></text>
+    <use href="#stack" x="12"/><use href="#stack" x="39"/><use href="#stack" x="66"/><use href="#stack" x="93"/><use href="#stack" x="120"/>
+    <use href="#stack" x="216"/><use href="#stack" x="246"/><use href="#stack" x="276"/><use href="#stack" x="306"/><use href="#stack" x="336"/>
+    <use href="#four" x="141"/><use href="#vents" x="171"/>
+    <use href="#ground" x="12"/><use href="#ground" x="66"/><use href="#ground" x="216"/><use href="#ground" x="276"/><use href="#ground" x="336"/>
+    <path d="M93 244.5v-24h18v24" fill="white"/><path d="M93 244.5l18-12-18-12" stroke-dasharray="2 1"/>
+    <path class="grade" d="M-8 244.5h382"/>
+    <use href="#longNotes"/>
+    <path class="dimension" d="M230-14H508M180 77H508M189 153H508"/>
+    <text x="512" y="-12">MECHANICAL SCREEN</text><text x="512" y="79">VISION GLASS GL-1</text>
+    <text x="512" y="155">SPANDREL GLASS SP-1</text>
+    <text class="caption" y="287">NORTH ELEVATION</text><text class="sheet" x="366" y="287" text-anchor="end">A-202</text>
   </g>
-  <g transform="translate(437 212)">
-    <use href="#narrow"/><use href="#stack" x="100" y="6"/>
-    <use href="#store" x="4" y="85"/><use href="#window" x="70" y="89"/><use href="#window" x="100" y="89"/>
-  </g>
-  <g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" letter-spacing="2" fill="#183362" stroke="none">
-    <text x="205" y="168">SOUTH</text><text x="497" y="168">EAST</text>
-    <text x="205" y="338">NORTH</text><text x="497" y="338">WEST</text>
+  <g transform="translate(797 412)">
+    <use href="#narrow"/><use href="#stack" x="150"/><use href="#ground" x="150"/><use href="#store"/>
+    <text text-anchor="middle" y="-33"><tspan x="0">E</tspan><tspan x="180">D</tspan></text>
+    <path class="grade" d="M-8 244.5h196"/>
+    <use href="#shortNotes"/>
+    <text class="caption" y="287">WEST ELEVATION</text><text class="sheet" x="292" y="287" text-anchor="end">A-204</text>
   </g>
 </svg>
