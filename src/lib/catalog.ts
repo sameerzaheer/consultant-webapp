@@ -194,7 +194,7 @@ export const catalog: Metadata[] = [
     slug: "glazing-takeoff",
     title: "From architectural PDFs to material quantities",
     industries: ["construction"],
-    art: "glazing-takeoff",
+    art: "glazing-plans",
     areas: ["computer-vision", "ai-automation"],
     summary:
       "4D Modern Construction can count and measure windows, curtain walls and storefronts directly from architectural drawings.",

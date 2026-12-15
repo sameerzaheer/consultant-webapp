@@ -9,6 +9,7 @@ const caseStudies = defineCollection({
     business: z.string().optional(),
     role: z.string(),
     problem: z.string(),
+    problemImage: z.object({ src: z.string(), alt: z.string() }).optional(),
     approach: z.string(),
     outcome: z.string(),
     closer: z.string().optional(),

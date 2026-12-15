@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#183362" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" stroke="#adc5ef" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="cobalt" x2=".95" y2=".3">
+      <stop stop-color="#477fff"/>
+      <stop offset="1" stop-color="#1648e8"/>
+    </linearGradient>
+
+    <linearGradient id="roll">
+      <stop stop-color="#123cbf"/><stop offset=".4" stop-color="#679bff"/>
+      <stop offset="1" stop-color="#1648e8"/>
+    </linearGradient>
+    <g id="floor">
+      <path d="M0 0h36v25H0ZM52 0h36v25H52ZM104 0h36v25h-36Z"/>
+      <path d="M12 0v25M64 0v25M116 0v25M0 0l12 12.5L0 25M52 0l12 12.5L52 25M104 0l12 12.5L104 25" stroke-width="1"/>
+    </g>
+  </defs>
+  <path fill="#eff4ff" stroke="none" d="M0 0H640V360H0Z"/>
+  <path fill="url(#grid)" opacity=".58" stroke="none" d="M0 0H640V360H0Z"/>
+
+
+  <title>Rolled architectural plans and a drafting square</title>
+  <g transform="translate(114 68) rotate(-6 180 118)">
+    <path d="M0 0h369v234H0Z" fill="url(#cobalt)"/>
+    <g stroke="white" stroke-width="1.6">
+      <path d="M71 191V55h253v136ZM64 191h269M67 55h261V49H67Z"/>
+      <path d="M95 49V35h87v14M95 41h87"/>
+      <use href="#floor" x="88" y="70"/><use href="#floor" x="88" y="110"/>
+      <path d="M88 191v-40h88v40M88 161h88m-66 0v30m22-30v30m22-30v30M192 151h36v25h-36zM204 151v25"/>
+      <path d="M244 55v136m20-136v136m20-136v136m20-136v136M244 92h80m-80 6h80m-80 34h80m-80 6h80m-80 22h80"/>
+      <g stroke-width="1.1">
+        <path d="M71 202v16m253-16v16M64 211h267M67 215l8-8m245 8 8-8M56 50v146m-6-141h15m-15 136h15"/>
+        <path d="M71 49V28M244 49V28M324 49V28" stroke-dasharray="4 3"/>
+        <circle cx="71" cy="23" r="5"/><circle cx="244" cy="23" r="5"/><circle cx="324" cy="23" r="5"/>
+      </g>
+    </g>
+    <path d="M-19 0q0-17 28-17T37 0v234q0 17-28 17t-28-17Z" fill="url(#roll)"/>
+    <ellipse cx="9" cy="234" rx="28" ry="17" fill="#a8c7ff"/>
+    <path fill="white" d="M36 234c0-17-48-18-48 0 0 15 38 14 38 1 0-9-24-10-24-1 0 5 13 5 13 0"/>
+  </g>
+  <g transform="translate(336 108)">
+    <path d="M0 210H218V0ZM86 176H184V82Z" fill="#bdd4ff" fill-rule="evenodd" transform="translate(0 6)"/>
+    <path d="M0 210H218V0ZM86 176H184V82Z" fill="white" fill-rule="evenodd" stroke-width="1.8"/>
+    <path d="M37 210v-13m9 13v-7m9 7v-7m9 7v-7m9 7v-13m9 13v-7m9 7v-7m9 7v-7m9 7v-13m9 13v-7m9 7v-7m9 7v-7m9 7v-13m9 13v-7m9 7v-7m9 7v-7m9 7v-13M218 38h-13m13 9h-7m7 9h-7m7 9h-7m7 9h-13m13 9h-7m7 9h-7m7 9h-7m7 9h-13m13 9h-7m7 9h-7m7 9h-7m7 9h-13m13 9h-7m7 9h-7m7 9h-7m7 9h-13"/>
+  </g>
+</svg>

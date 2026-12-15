@@ -1,0 +1,90 @@
+---
+// Riverside Commons takeoff, all elevations. Glass and frame areas are in m².
+// Totals use the original measurements, before rounding the unit areas.
+const rows = [
+  { type: 'CW-3', qty: 16, size: '1.5 × 4.501', clear: 6.32, hard: 0, totals: [101.17, 0, 6.88] },
+  { type: 'CW-1', qty: 72, size: '1.5 × 3.598', clear: 2.92, hard: 1.97, totals: [210.53, 141.48, 36.94] },
+  { type: 'CW-2', qty: 18, size: '1.5 × 4.201', clear: 3.78, hard: 1.97, totals: [68.02, 35.37, 10.13] },
+  { type: 'SF-2', qty: 1, size: '2.998 × 4.501', clear: 12.04, hard: 0, totals: [12.04, 0, 1.44] },
+  { type: 'SF-1', qty: 2, size: '8.001 × 4', clear: 30.75, hard: 0, totals: [61.49, 0, 2.57] },
+  { type: 'W1', qty: 115, size: '1.498 × 1.799', clear: 2.30, hard: 0, totals: [264.84, 0, 44.51] },
+  { type: 'W2', qty: 11, size: '1.5 × 2.101', clear: 2.60, hard: 0, totals: [28.61, 0, 6.13] },
+];
+const materials = ['clear', 'hard', 'frame'];
+---
+<div class="schedule">
+  <div class="title">Types <span>All elevations</span></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Scroll for total areas and material mix">
+    <table aria-label="Riverside Commons glazing takeoff for all elevations, areas in square metres">
+      <thead>
+        <tr>
+          <th>Type</th><th>Qty</th><th>W × H (m)</th><th>Clear ea</th><th>Hard ea</th>
+          {materials.map(material => <th>{material} tot</th>)}<th>Mix</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(row => (
+          <tr>
+            <th scope="row">{row.type}</th><td><b>{row.qty}</b></td><td>{row.size}</td>
+            <td>{row.clear.toFixed(2)}</td><td>{row.hard.toFixed(2)}</td>
+            {row.totals.map(area => <td>{area.toFixed(2)}</td>)}
+            <td><div class="mix" aria-hidden="true">
+              {row.totals.map((area, i) => <i class={materials[i]} style={{flex: area}} />)}
+            </div></td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Total</th><td>235</td><td colspan="3"></td><td>746.70</td><td>176.85</td><td>108.60</td><td></td></tr>
+      </tfoot>
+    </table>
+  </div>
+  <div class="key">
+    {materials.map(material => <span><i class={material}></i>{material}</span>)}
+    <span>Areas in m²</span><span class="hint">Totals →</span>
+  </div>
+</div>
+<style>
+  .schedule {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font: 13px/1.35 system-ui, sans-serif;
+    color: #1c2430;
+  }
+  .title, .key { display: flex; align-items: center; gap: 10px; color: #57667c; font-size: 12px; }
+  .title { justify-content: space-between; margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .title span { text-transform: none; font-weight: 500; letter-spacing: normal; }
+  .scroll { overflow-x: auto; scrollbar-width: thin; container-type: inline-size; }
+  table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+  th, td { text-align: right; padding: 6px 5px; border-bottom: 1px solid var(--line); }
+  th:first-child { position: sticky; left: 0; background: white; text-align: left; }
+  thead th { font-size: 10px; color: #57667c; text-transform: uppercase; }
+  @container (max-width: 610px) {
+    thead th:nth-child(1), thead th:nth-child(2) { min-width: 15cqi; }
+    thead th:nth-child(3) { min-width: 30cqi; }
+    thead th:nth-child(4), thead th:nth-child(5) { min-width: 20cqi; }
+  }
+  @container (max-width: 305px) {
+    th, td { padding-inline: 2px; font-size: 11px; }
+    thead th { font-size: 8px; }
+    b { padding-inline: 4px; }
+  }
+  b { display: inline-block; padding: 1px 8px; background: #eef2ff; color: #3730a3; border-radius: 16px; }
+  tfoot { font-weight: 700; }
+  .mix { display: flex; width: 80px; height: 8px; border-radius: 4px; overflow: hidden; }
+  .key { margin-top: 10px; font-size: 11px; white-space: nowrap; flex-wrap: wrap; }
+  .key i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+  .hint { margin-left: auto; }
+  @container (max-width: 325px) {
+    .key { gap: 6px; font-size: 10px; }
+    .schedule { padding-inline: 8px; }
+  }
+  @container (min-width: 640px) and (max-width: 679px) {
+    .hint { display: none; }
+  }
+  .clear { background: #2b8cbe; }
+  .hard { background: #d9822b; }
+  .frame { background: #6b7685; }
+</style>

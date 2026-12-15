@@ -21,7 +21,7 @@ const {item,related}=Astro.props;
 const {entry}=item;
 const label=item.showServiceLabel ? services[item.areas[0]].name : item.attribution;
 const companyLabel=item.companyLabel ?? (entry.data.category==='founder'?'Company':entry.data.category==='soundhound'?'Clients':'Client');
-const {client,clientUrl,business,problem,approach,outcome,closer,techStack,role,platform}=entry.data;
+const {client,clientUrl,business,problem,problemImage,approach,outcome,closer,techStack,role,platform}=entry.data;
 const {Content}=await render(entry);
 ---
 <Layout title={item.title+' | AutomateThis'} description={item.summary}>
@@ -63,6 +63,9 @@ const {Content}=await render(entry);
       </aside>
       <div class="prose">
         <h2 id="problem">The business problem</h2><p>{problem}</p>
+        {problemImage && <a class="problem-image" href={problemImage.src}>
+          <img src={problemImage.src} alt={problemImage.alt} loading="lazy" width="1280" height="720" />
+        </a>}
         <h2 id="solution">Solution and implementation</h2><p>{approach}</p>
         <Content/>
         <h2 id="results">Results</h2><p>{outcome}</p>
@@ -72,3 +75,7 @@ const {Content}=await render(entry);
   </article>
   <section class="wrap block ruled"><h2>{item.areas.length ? 'Related case studies' : 'More case studies'}</h2><Projects items={related}/></section>
 </Layout>
+<style>
+  .problem-image { display: block; margin-top: 24px; cursor: zoom-in; }
+  .problem-image img { width: 100%; border-radius: 7px; }
+</style>
