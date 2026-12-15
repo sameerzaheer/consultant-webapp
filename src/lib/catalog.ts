@@ -191,6 +191,16 @@ export const catalog: Metadata[] = [
     metrics: [["3", "full-time roles' worth of work, automated"]],
   },
   {
+    slug: "glazing-takeoff",
+    title: "From architectural PDFs to material quantities",
+    industries: ["construction"],
+    art: "glazing-takeoff",
+    areas: ["computer-vision", "ai-automation"],
+    summary:
+      "4D Modern Construction can count and measure windows, curtain walls and storefronts directly from architectural drawings.",
+    metrics: [],
+  },
+  {
     slug: "geospatial-wind-siting-ml",
     title: "Screening wind farm sites in about an hour instead of a month",
     industries: ["energy"],

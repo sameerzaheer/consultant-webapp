@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#183362" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <title>Riverside Commons · Glazing on the south, east, north and west elevations</title>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" stroke="#adc5ef" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="glass" x2=".8" y2=".65">
+      <stop stop-color="#679fff"/><stop offset="1" stop-color="#1648e8"/>
+    </linearGradient>
+    <g id="window">
+      <path fill="url(#glass)" d="M0 0h10v9H0Z" stroke-width="1"/>
+      <path d="M4 1v7" stroke="white" stroke-width=".9"/>
+    </g>
+    <g id="stack">
+      <use href="#window"/><use href="#window" y="16"/><use href="#window" y="32"/>
+      <use href="#window" y="48"/><use href="#window" y="64"/>
+    </g>
+    <g id="bay">
+      <path d="M0 0h10v103H0Z" fill="url(#glass)" stroke-width="1"/>
+      <path d="M0 17H10M0 33H10M0 49H10M0 65H10M0 81H10" stroke="#183b96" stroke-width="3.6"/>
+      <path d="M0 0v103M0 15h10M0 31h10M0 47h10M0 63h10M0 79h10" stroke="#deecff" stroke-width="1"/>
+    </g>
+    <g id="pair">
+      <use href="#bay"/><use href="#bay" x="10"/>
+    </g>
+    <g id="store">
+      <path fill="#679fff" d="M0 0h53v18H0Z"/>
+      <path d="M13 0v18M26 0v18M39 0v18M0 5h53" stroke-width="1"/>
+    </g>
+    <g id="height" stroke="#5373a5" stroke-width="1">
+      <path d="M-17-6v115M-25 0H0M-21 19H0M-21 35H0M-21 51H0M-21 67H0M-21 83H0M-25 103H0"/>
+      <path d="M-21 4l8-8m-8 111 8-8" stroke-width="1.6"/>
+      <path d="M-28 47v9" stroke-width="2.5"/>
+    </g>
+    <g id="levels" stroke="#5373a5" stroke-width="1">
+      <path d="M0 0h33M0 19h22M0 35h22M0 51h22M0 67h22M0 83h22M0 103h33" stroke-dasharray="3 3"/>
+      <path d="M18-4h8l-4 4Zm0 19h8l-4 4Zm0 16h8l-4 4Zm0 16h8l-4 4Zm0 16h8l-4 4Zm0 16h8l-4 4Zm0 20h8l-4 4Z" fill="#5373a5"/>
+    </g>
+    <g id="axis" stroke="#5373a5" stroke-width="1">
+      <path d="M0-20v14" stroke-dasharray="3 3"/>
+      <circle cy="-24" r="3.5" fill="white"/>
+    </g>
+    <g id="wide">
+      <use href="#height"/><use href="#levels" x="244"/>
+      <use href="#axis"/><use href="#axis" x="244"/>
+      <path d="M80-7v-12h60v12" fill="white"/>
+      <path d="M80-15h60m-60 4h60" stroke-width=".9"/>
+      <path d="M0-6h244v109H0Z" fill="white"/>
+      <path d="M-1-7h246v3H-1Z" fill="#abc9ff"/>
+      <path d="M-8 103h260" stroke-width="2.1"/>
+    </g>
+    <g id="narrow">
+      <use href="#height"/><use href="#levels" x="120"/>
+      <use href="#axis"/><use href="#axis" x="120"/>
+      <path d="M0-6h120v109H0Z" fill="white"/>
+      <path d="M-1-7h122v3H-1Z" fill="#abc9ff"/>
+      <path d="M-8 103h136" stroke-width="2.1"/>
+      <use href="#stack" x="10" y="6"/><use href="#stack" x="40" y="6"/><use href="#stack" x="70" y="6"/>
+    </g>
+  </defs>
+  <path stroke="none" fill="#eff4ff" d="M0 0H640V360H0Z"/>
+  <path stroke="none" fill="url(#grid)" opacity=".58" d="M0 0H640V360H0Z"/>
+  <g transform="translate(83 42)">
+    <use href="#wide"/><use href="#axis" x="62"/><use href="#axis" x="182"/>
+    <use href="#stack" x="8" y="6"/><use href="#stack" x="25" y="6"/><use href="#stack" x="43" y="6"/>
+    <use href="#stack" x="192" y="6"/><use href="#stack" x="209" y="6"/><use href="#stack" x="227" y="6"/>
+    <use href="#store" x="4" y="85"/>
+    <use href="#window" x="192" y="89"/><use href="#window" x="227" y="89"/>
+    <use href="#pair" x="62"/><use href="#pair" x="82"/><use href="#pair" x="102"/>
+    <use href="#pair" x="122"/><use href="#pair" x="142"/><use href="#pair" x="162"/>
+    <path d="M62 0h120v103H62Z"/>
+    <path d="M75 79 125 0h12L87 79Zm19 0 50-79h5L99 79Z" fill="white" opacity=".24" stroke="none"/>
+    <path d="M112 83h20v20h-20Z" fill="#a3ceff"/>
+    <path d="M112 89h20m-10 0v14"/>
+    <path d="M106 81h32v3h-32Z" fill="white"/>
+  </g>
+  <g transform="translate(437 42)">
+    <use href="#narrow"/><use href="#axis" x="100"/>
+    <use href="#window" x="10" y="89"/><use href="#window" x="70" y="89"/>
+    <use href="#pair" x="100"/><path d="M100 0h20v103h-20Z"/>
+  </g>
+  <g transform="translate(83 212)">
+    <use href="#wide"/><use href="#axis" x="94"/><use href="#axis" x="134"/>
+    <use href="#stack" x="8" y="6"/><use href="#stack" x="26" y="6"/><use href="#stack" x="44" y="6"/>
+    <use href="#stack" x="62" y="6"/><use href="#stack" x="80" y="6"/>
+    <use href="#pair" x="94"/><use href="#pair" x="114"/><path d="M94 0h40v103H94Z"/>
+    <use href="#stack" x="144" y="6"/><use href="#stack" x="164" y="6"/><use href="#stack" x="184" y="6"/>
+    <use href="#stack" x="204" y="6"/><use href="#stack" x="224" y="6"/>
+    <use href="#window" x="8" y="89"/><use href="#window" x="44" y="89"/>
+    <path d="M78 103V87h11v16M78 103l11-16" stroke-width="1"/>
+    <use href="#window" x="144" y="89"/><use href="#window" x="184" y="89"/><use href="#window" x="224" y="89"/>
+  </g>
+  <g transform="translate(437 212)">
+    <use href="#narrow"/><use href="#stack" x="100" y="6"/>
+    <use href="#store" x="4" y="85"/><use href="#window" x="70" y="89"/><use href="#window" x="100" y="89"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" letter-spacing="2" fill="#183362" stroke="none">
+    <text x="205" y="168">SOUTH</text><text x="497" y="168">EAST</text>
+    <text x="205" y="338">NORTH</text><text x="497" y="338">WEST</text>
+  </g>
+</svg>

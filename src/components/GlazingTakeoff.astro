@@ -1,0 +1,78 @@
+---
+// South elevation, sheet A-201. Keep the detections in PDF points so that
+// the viewBox can use the same origin and dimensions as the drawing crop.
+const windowColumns = [275.8, 374, 472.3, 1318.9, 1417.2, 1515.4];
+const windowRows = [537.2, 673.3, 809.3, 945.4, 1081.5];
+const mullions = [581.9, 638.6, 695.3, 752, 808.7, 865.4, 922.1, 978.7, 1035.4, 1092.1, 1148.8, 1205.5, 1262.2];
+const levels = [480.5, 639.3, 775.3, 911.4, 1047.5, 1183.5, 1353.6];
+---
+<figure>
+  <figcaption>Riverside Commons <span>South elevation · Sample drawing</span></figcaption>
+  <div class="plan">
+    <img src="/art/riverside-south.png" alt="South elevation with windows on both sides of a central curtain wall and two storefronts at ground level." width="1660" height="1190" loading="lazy" />
+    <svg viewBox="92 260 1660 1190" aria-hidden="true" fill="currentColor" fill-opacity=".38" stroke="currentColor" stroke-width="4">
+      <g class="windows">
+        {windowColumns.map(x => windowRows.map(y => <rect x={x} y={y} width="56.7" height="68" />))}
+        <rect x="1318.9" y="1240.2" width="56.7" height="79.4" />
+        <rect x="1515.4" y="1240.2" width="56.7" height="79.4" />
+      </g>
+      <g class="curtain">
+        {levels.slice(0,-1).map((y,row) => mullions.slice(0,-1).map((x,col) => {
+          // The two central bays at street level form a single storefront.
+          if (row === 5 && (col === 5 || col === 6)) return null;
+          return <rect x={x} y={y} width={mullions[col+1]-x} height={levels[row+1]-y} />;
+        }))}
+      </g>
+      <g class="storefronts">
+        <rect x="249.3" y="1202.4" width="302.4" height="151.2" />
+        <rect x="865.4" y="1183.5" width="113.3" height="170.1" />
+      </g>
+    </svg>
+  </div>
+  <div class="legend" role="group" aria-label="Show or hide glazing on the drawing">
+    <label><input type="checkbox" name="windows" checked /> Windows</label>
+    <label><input type="checkbox" name="curtain" checked /> Curtain wall</label>
+    <label><input type="checkbox" name="storefronts" checked /> Storefronts</label>
+  </div>
+</figure>
+
+<style>
+  figure {
+    margin: 24px 0 0;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    --windows: #2056ed;
+    --curtain: #008679;
+    --storefronts: #c46008;
+  }
+  figcaption, .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 20px;
+    padding: 12px 18px;
+    background: var(--tint);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  figcaption { justify-content: space-between; }
+  figcaption span { color: var(--muted); font-weight: 400; }
+  .plan { position: relative; }
+  .plan img { width: 100%; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .windows, input[name="windows"] { color: var(--windows); }
+  .curtain, input[name="curtain"] { color: var(--curtain); }
+  .storefronts, input[name="storefronts"] { color: var(--storefronts); }
+  figure:has([name="windows"]:not(:checked)) .windows,
+  figure:has([name="curtain"]:not(:checked)) .curtain,
+  figure:has([name="storefronts"]:not(:checked)) .storefronts { display: none; }
+  .legend { justify-content: center; padding-block: 4px; }
+  label { display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; }
+  input { width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: currentColor; }
+  @container (max-width: 430px) {
+    .legend { gap: 4px 10px; padding-inline: 6px; font-size: 12px; }
+    label { gap: 4px; }
+    input { width: 15px; height: 15px; }
+  }
+</style>
