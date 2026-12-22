@@ -35,7 +35,15 @@ const {Content}=await render(entry);
       </div>
       <img width="640" height="360" src={'/art/'+item.art+'.svg'} alt=""/>
     </div>
-    {item.metrics.length>0&&<div class="stats">{item.metrics.map(([value,label])=><div><strong>{value}</strong>{label}</div>)}</div>}
+    {item.metrics.length>0&&<div class="stats">
+      {item.metrics.map(([value,label])=><div><strong>{value}</strong>{label}</div>)}
+      {entry.data.googleStartupAccelerator && (
+        <div class="accelerator">
+          <span><img src="/logos/google-for-startups.jpg" alt="Google for Startups" width="2436" height="1200" /></span>
+          Selected for the accelerator
+        </div>
+      )}
+    </div>}
     <div class="story ruled">
       <aside>
         <h2>{companyLabel}</h2>
@@ -66,7 +74,7 @@ const {Content}=await render(entry);
         {problemImage && <a class="problem-image" href={problemImage.src}>
           <img src={problemImage.src} alt={problemImage.alt} loading="lazy" width="1280" height="720" />
         </a>}
-        <h2 id="solution">Solution and implementation</h2><p>{approach}</p>
+        {approach && <><h2 id="solution">Solution and implementation</h2><p>{approach}</p></>}
         <Content/>
         <h2 id="results">Results</h2><p>{outcome}</p>
         {closer&&<p><strong>{closer}</strong></p>}
@@ -76,6 +84,10 @@ const {Content}=await render(entry);
   <section class="wrap block ruled"><h2>{item.areas.length ? 'Related case studies' : 'More case studies'}</h2><Projects items={related}/></section>
 </Layout>
 <style>
+  .accelerator { align-self: center; font-size: 14px; color: #454545; }
+  .accelerator span { display: block; width: 168px; height: 30px; overflow: hidden; }
+  .accelerator img { width: 244px; max-width: none; height: auto; transform: translate(-38px, -45px); }
+
   .problem-image { display: block; margin-top: 24px; cursor: zoom-in; }
   .problem-image img { width: 100%; border-radius: 7px; }
 </style>
