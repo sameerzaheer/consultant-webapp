@@ -253,7 +253,7 @@ export const catalog: Metadata[] = [
       "Actuality helps firms respond to more RFPs with less manual effort, using their existing proposal templates.",
     metrics: [
       ["200+", "Platform users"],
-      ["40%", "More proposals in the first three months"],
+      ["40%", "More proposals submitted"],
     ],
   },
   {
