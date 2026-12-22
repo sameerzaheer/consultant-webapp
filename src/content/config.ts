@@ -11,6 +11,7 @@ const caseStudies = defineCollection({
     problem: z.string(),
     problemImage: z.object({ src: z.string(), alt: z.string() }).optional(),
     approach: z.string().optional(),
+    testimonial: z.object({ quote: z.string(), attribution: z.string(), source: z.string().url() }).optional(),
     googleStartupAccelerator: z.boolean().optional(),
     outcome: z.string(),
     closer: z.string().optional(),

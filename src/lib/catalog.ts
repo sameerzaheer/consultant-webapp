@@ -244,14 +244,17 @@ export const catalog: Metadata[] = [
   },
   {
     slug: "actuality-0-to-1-engineering-build",
-    title: "Growing Actuality from a prototype to 200+ users",
+    title: "Automating RFP responses for large AEC firms",
     industries: ["construction"],
     art: "platform",
     areas: [],
     additionalServices: ["ai-automation", "computer-vision"],
     summary:
-      "As co-founder and CTO, Sameer built a five-person engineering team and launched Actuality’s platform for proposal and RFQ automation.",
-    metrics: [["200+", "Actuality users"]],
+      "Actuality helps firms respond to more RFPs with less manual effort, using their existing proposal templates.",
+    metrics: [
+      ["200+", "Platform users"],
+      ["40%", "More proposals in the first three months"],
+    ],
   },
   {
     slug: "soundhound-wake-up-phrase",

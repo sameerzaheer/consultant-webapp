@@ -1,5 +1,9 @@
 ---
-title: 0-to-1 Engineering Build
+title: Automating RFP responses for large AEC firms
+testimonial:
+  quote: With Actuality, 2 people now handle the RFP workload of 5.
+  attribution: Dhara Kanakia, Marketing Director, Trinity Consultants
+  source: https://www.actuality.live/
 client: Actuality
 role: Co-founder & CTO
 category: founder

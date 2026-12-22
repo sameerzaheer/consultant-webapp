@@ -21,7 +21,7 @@ const {item,related}=Astro.props;
 const {entry}=item;
 const label=item.showServiceLabel ? services[item.areas[0]].name : item.attribution;
 const companyLabel=item.companyLabel ?? (entry.data.category==='founder'?'Company':entry.data.category==='soundhound'?'Clients':'Client');
-const {client,clientUrl,business,problem,problemImage,approach,outcome,closer,techStack,role,platform}=entry.data;
+const {testimonial,client,clientUrl,business,problem,problemImage,approach,outcome,closer,techStack,role,platform}=entry.data;
 const {Content}=await render(entry);
 ---
 <Layout title={item.title+' | AutomateThis'} description={item.summary}>
@@ -31,7 +31,13 @@ const {Content}=await render(entry);
         <a class="link" href="/work/">← All case studies</a>
         <div class="tags">{item.industries.map(k=><a class="tag" href={'/industries/'+k+'/'}>{industries[k]}</a>)}</div>
         {label && <div class="label">{label}</div>}
-        <h1>{item.title}</h1><p>{item.summary}</p>
+        <h1>{item.title}</h1>
+        {testimonial ? (
+          <blockquote cite={testimonial.source}>
+            <p>“{testimonial.quote}”</p>
+            <span>— {testimonial.attribution}</span>
+          </blockquote>
+        ) : <p>{item.summary}</p>}
       </div>
       <img width="640" height="360" src={'/art/'+item.art+'.svg'} alt=""/>
     </div>
@@ -84,6 +90,9 @@ const {Content}=await render(entry);
   <section class="wrap block ruled"><h2>{item.areas.length ? 'Related case studies' : 'More case studies'}</h2><Projects items={related}/></section>
 </Layout>
 <style>
+  blockquote { margin: 24px 0 0; }
+  .intro blockquote p { margin: 0; font-size: clamp(20px, 2vw, 24px); font-style: italic; line-height: 1.45; }
+  blockquote span { display: block; margin-top: 10px; font-size: 15px; color: #606572; }
   .accelerator { align-self: center; font-size: 14px; color: #454545; }
   .accelerator span { display: block; width: 168px; height: 30px; overflow: hidden; }
   .accelerator img { width: 244px; max-width: none; height: auto; transform: translate(-38px, -45px); }
