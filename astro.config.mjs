@@ -7,7 +7,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://automatethis.ca',
   redirects: { '/about/': { destination: '/team/', status: 301 } },
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [react(), mdx(), sitemap({
+    // Insights is hidden until there are posts to list.
+    filter: page => page !== 'https://automatethis.ca/blog/',
+  })],
   vite: {
     plugins: [tailwindcss()],
   },

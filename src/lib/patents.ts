@@ -1,7 +1,7 @@
 interface Patent {
   title: string;
   number: string;
-  status: 'Published' | 'Granted';
+  status: 'Granted';
   date: string;
   note: string;
   href: string;
@@ -16,14 +16,6 @@ export const patents: Patent[] = [
     date: '2018-10-16',
     note: 'Medical imaging segmentation work.',
     href: 'https://patents.google.com/patent/US10102633B2/en',
-  },
-  {
-    title: 'Custom Wake Phrase Training',
-    number: 'US 20210050003',
-    status: 'Published',
-    date: '2021-02-18',
-    note: 'Filed while leading the ML team at SoundHound.',
-    href: 'https://patents.google.com/patent/US20210050003A1/en',
   },
   {
     title: 'Server-Supported Recognition of Wake Phrases',

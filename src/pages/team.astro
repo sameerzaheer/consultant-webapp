@@ -42,7 +42,7 @@ const places = { ca: 'Canada', us: 'the USA', ua: 'Ukraine' };
               <p class="expertise">{person.expertise}</p>
               <p>{person.bio}</p>
               {person.patents && (
-                <p id="patents">Patents: {person.patents.map((patent, index) => (
+                <p id="patents">{person.patents.length} patents: {person.patents.map((patent, index) => (
                   <><a class="profile-link" href={patent.href} aria-label={patent.title}>[{index + 1}]</a>{index < person.patents.length - 1 && ', '}</>
                 ))}</p>
               )}
@@ -253,8 +253,8 @@ const places = { ca: 'Canada', us: 'the USA', ua: 'Ukraine' };
     align-items: center;
     gap: 12px;
     min-height: 100%;
-    padding: 8px 12px;
-    border: 1px solid transparent;
+    padding: 8px 16px 8px 12px;
+    border: 1px solid var(--line);
     border-radius: 8px;
     font-weight: 550;
     line-height: 1.3;
@@ -266,7 +266,25 @@ const places = { ca: 'Canada', us: 'the USA', ua: 'Ukraine' };
   }
 
   .team-choice:hover {
+    border-color: var(--blue);
     background: var(--tint);
+  }
+
+  /* Plus/minus icon. The script sets aria-expanded, so without JavaScript,
+     when every bio is already visible, no icon appears. */
+  .team-choice[aria-expanded]::after {
+    content: '';
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-left: auto;
+    background:
+      linear-gradient(var(--blue) 0 0) center / 14px 2px no-repeat,
+      linear-gradient(var(--blue) 0 0) center / 2px 14px no-repeat;
+  }
+
+  .team-choice[aria-expanded="true"]::after {
+    background: linear-gradient(var(--blue) 0 0) center / 14px 2px no-repeat;
   }
 
   .team-choice[aria-expanded="true"] {

@@ -2,7 +2,7 @@
 title: Dangerous Goods Checklist Automation & Compliance RAG
 client: Nidral
 clientUrl: https://nidral.com
-business: Dangerous-goods regulatory compliance company
+business: Nidral, a dangerous-goods regulatory compliance company
 role: AI/ML Consultant — AutomateThis
 category: consulting
 techStack:

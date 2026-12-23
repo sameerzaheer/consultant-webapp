@@ -1,0 +1,42 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { call } from '@/lib/catalog';
+---
+<Layout title="Privacy Policy | AutomateThis" description="What information AutomateThis collects through this website, which services process it, and how to ask about it.">
+  <article class="wrap intro prose">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: December 23, 2026</p>
+    <p>This policy covers automatethis.ca, run by AutomateThis in Toronto, Canada. It explains what we collect when you visit the site, book a call or contact us.</p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>When you book a call:</strong> the details you enter in the booking form, such as your name, email address, chosen time and any notes.</li>
+      <li><strong>When you contact us:</strong> your email address or phone number, and whatever you include in your message.</li>
+      <li><strong>When you browse the site:</strong> technical and usage information, such as your IP address, browser, device, the pages you view, and your clicks and scrolling.</li>
+    </ul>
+
+    <h2>How we use it</h2>
+    <p>We use this information to schedule calls, reply to you, understand how the site is used, improve it, and identify companies that may be interested in our services.</p>
+
+    <h2>Services that process it</h2>
+    <ul>
+      <li><strong>Microsoft Clarity</strong> records how visitors use the site through heatmaps and session replays. It uses cookies and similar technologies. See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</li>
+      <li><strong>Apollo.io</strong> helps us match website visits to companies. See the <a href="https://www.apollo.io/privacy-policy">Apollo privacy policy</a>.</li>
+      <li><strong>Cal.com</strong> runs our <a href={call}>booking page</a>. See the <a href="https://cal.com/privacy">Cal.com privacy policy</a>.</li>
+      <li><strong>Cloudflare</strong> hosts the site and processes requests to it. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
+      <li><strong>YouTube</strong> provides the videos embedded on some pages, and <strong>WhatsApp</strong> handles messages you send us there. Their own privacy policies apply.</li>
+    </ul>
+    <p>These services may process information outside Canada, including in the United States, where it is subject to local laws.</p>
+
+    <h2>Health and other sensitive information</h2>
+    <p>Please don't send patient records or other sensitive personal information through the booking form, email or WhatsApp. If a project involves that kind of data, talk to us first so we can agree on how it will be shared and protected.</p>
+
+    <h2>Your choices</h2>
+    <p>You can block or delete cookies in your browser settings, or use a browser extension that blocks tracking scripts. The site works without them.</p>
+    <p>You can ask to see, correct or delete the personal information we hold about you, or withdraw your consent to our using it. We may need to keep some information where the law requires it.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions or requests, contact Sameer Zaheer at <a href="mailto:sameer@automatethis.ca">sameer@automatethis.ca</a>. If you aren't satisfied with our response, you can contact the <a href="https://www.priv.gc.ca/">Office of the Privacy Commissioner of Canada</a>.</p>
+    <p>If this policy changes, we'll post the new version here and update the date above.</p>
+  </article>
+</Layout>

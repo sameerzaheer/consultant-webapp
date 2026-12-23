@@ -9,7 +9,7 @@ Reference material for future bio updates. The Our Team page uses separate short
 - Co-founder and CTO of Actuality. Hired and led a five-person engineering team, set the architecture, and brought the product from prototype into production. The earlier site recorded 200+ daily users. The team was selected for the Google for Startups Accelerator.
 - ML lead at SoundHound. Built an audio preparation, training and deployment pipeline that delivered 120+ wake-up phrase models for in-car voice assistants. Automated training and audio generation cut development time by two months. Model tuning reduced error rates by 30%, and C++ improvements cut CPU and memory use by 40%.
 - Forward Deployed Engineer at Palantir. Worked on pipeline scheduling, parts shortages and wind energy site selection.
-- Four patent records, including three grants and one published application, are listed in [the patent data](../src/lib/patents.ts).
+- Three granted patents are listed in [the patent data](../src/lib/patents.ts).
 - Sources in this repository include the previous About section in Git and the [Actuality](../src/content/caseStudies/actuality-0-to-1-engineering-build.md) and [SoundHound](../src/content/caseStudies/soundhound-wake-up-phrase.md) case studies.
 
 ## Alexander Korostylov

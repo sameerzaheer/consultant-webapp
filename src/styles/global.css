@@ -286,20 +286,41 @@ em {
   color: var(--muted);
   text-align: center;
 }
-.proof button {
-  position: absolute;
-  right: 0;
+.proof button:not([hidden]) {
+  display: grid;
+  place-items: center;
+  flex: none;
   border: 1px solid #c9d3e3;
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  font-size: 13px;
-  font-weight: 700;
+  width: 40px;
+  height: 40px;
+  color: var(--blue);
+  background: #fff;
 }
 .proof button:hover {
+  border-color: var(--blue);
   background: var(--tint);
 }
+.proof .toggle {
+  position: absolute;
+  right: 0;
+}
+.proof:not(.paused) .icon-play,
+.proof.paused .icon-pause {
+  display: none;
+}
+.ribbon-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* The logos have 15px more padding below than above; line the arrows up with them. */
+.ribbon-row:has(.names) .step {
+  margin-bottom: 15px;
+}
 .ribbon {
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
@@ -408,35 +429,8 @@ em {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.track > [aria-hidden] {
-  display: none;
-}
-@keyframes scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .moving .ribbon:not(.manual) {
-    overflow: clip;
-  }
-  .moving .ribbon:not(.manual) .track > [aria-hidden] {
-    display: flex;
-  }
-  .moving .ribbon:not(.manual) .track {
-    animation: scroll 52s linear infinite;
-  }
-  .moving .results .ribbon:not(.manual) .track {
-    animation-duration: 92s;
-    animation-direction: reverse;
-  }
-  .moving.paused .ribbon:not(.manual) .track,
-  .moving .ribbon:not(.manual):is(:hover, :focus-within) .track {
-    animation-play-state: paused;
-  }
-  .moving.paused .ribbon:not(.manual) {
-    overflow-x: auto;
-  }
+.proof.live .ribbon {
+  scrollbar-width: none;
 }
 .block,
 .founder,
@@ -1003,11 +997,13 @@ time {
   .proof h2 {
     font-size: 13px;
     text-align: left;
-    max-width: calc(100% - 40px);
+    max-width: calc(100% - 52px);
     line-height: 1.4;
   }
-  .ribbon {
+  .ribbon-row {
     width: 100%;
+    padding-inline: 8px;
+    gap: 4px;
   }
   .names > div,
   .numbers a {

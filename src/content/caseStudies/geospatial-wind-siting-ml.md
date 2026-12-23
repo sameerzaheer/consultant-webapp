@@ -1,7 +1,7 @@
 ---
 title: Geospatial Wind-Siting ML System
 client: TransAlta
-clientUrl: https://transalta.com/newsroom/transalta-announces-the-acquisition-of-two-fully-contracted-gas-assets-in-colorado-and-concurrent-350-million-bought-deal-offering-of-common-shares
+clientUrl: https://transalta.com/
 role: Forward Deployed Engineer — Palantir
 category: foundry
 platform: Palantir Foundry
